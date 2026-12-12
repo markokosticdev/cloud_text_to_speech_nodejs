@@ -420,7 +420,9 @@ export class Helpers {
     });
 
     validVoices.sort((a, b) => {
-      const localeComparison = a.locale.name.localeCompare(b.locale.name);
+      const leftName = a.locale.name ?? '';
+      const rightName = b.locale.name ?? '';
+      const localeComparison = leftName.localeCompare(rightName);
       if (localeComparison !== 0) {
         return localeComparison;
       }

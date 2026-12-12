@@ -423,7 +423,7 @@ export class AudioHandler {
           error = e;
         } else {
           error = new TtsError(
-            `Error processing batch at index ${index}: ${e.message}`,
+            `Error processing batch at index ${index}: ${e instanceof Error ? e.message : String(e)}`,
             TtsErrorCode.UNKNOWN_ERROR,
             { context: { originalError: e, batchIndex: index } }
           );
@@ -614,7 +614,7 @@ export class AudioHandler {
           error = e;
         } else {
           error = new TtsError(
-            `Error processing batch at index ${index}: ${e.message}`,
+            `Error processing batch at index ${index}: ${e instanceof Error ? e.message : String(e)}`,
             TtsErrorCode.UNKNOWN_ERROR,
             { context: { originalError: e, batchIndex: index } }
           );

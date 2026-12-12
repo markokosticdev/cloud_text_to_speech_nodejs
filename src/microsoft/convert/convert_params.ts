@@ -19,7 +19,7 @@ export class ConvertParamsMicrosoft {
   processOptions: ConvertProcessOptionsMicrosoft;
   ssmlOptions: ConvertSsmlOptionsMicrosoft;
   textOptions: ConvertTextOptionsMicrosoft;
-  httpProxy: HttpProxyMapperBase;
+  httpProxy?: HttpProxyMapperBase;
 
   constructor({
     voice,

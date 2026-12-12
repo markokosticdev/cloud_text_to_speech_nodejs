@@ -128,7 +128,7 @@ export class VoicesParamsGoogle {
    * HTTP proxy configuration for voice requests
    * Optional proxy settings for corporate or restricted network environments
    */
-  httpProxy: HttpProxyMapperBase;
+  httpProxy?: HttpProxyMapperBase;
 
   /**
    * Creates new Google TTS voice parameters

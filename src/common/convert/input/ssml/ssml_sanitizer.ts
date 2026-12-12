@@ -363,7 +363,10 @@ export class SsmlSanitizer {
 
       // Parse SSML using secure XML DOM parser
       const document = new DOMParser().parseFromString(xmlWithNamespaces, 'text/xml');
-      let rootElement = document.documentElement;
+      const rootElement = document.documentElement;
+      if (!rootElement) {
+        return '';
+      }
       
       // If we added a temp-root, get its content
       if (rootElement.tagName === 'temp-root') {

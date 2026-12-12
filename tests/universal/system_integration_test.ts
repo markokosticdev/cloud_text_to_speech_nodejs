@@ -109,8 +109,8 @@ describe('TtsUniversal System Integration Tests', () => {
       });
 
       expect(voicesParams).toBeDefined();
-      expect(voicesParams.nameOptions.google.maleNames).toHaveLength(2);
-      expect(voicesParams.nameOptions.google.femaleNames).toHaveLength(2);
+      expect(voicesParams.nameOptions.google!.maleNames).toHaveLength(2);
+      expect(voicesParams.nameOptions.google!.femaleNames).toHaveLength(2);
     });
 
     test('should create voice parameters for multi-provider mode', () => {
@@ -132,9 +132,9 @@ describe('TtsUniversal System Integration Tests', () => {
       });
 
       expect(voicesParams).toBeDefined();
-      expect(voicesParams.nameOptions.google.maleNames).toEqual(['en-US-Wavenet-A']);
-      expect(voicesParams.nameOptions.microsoft.maleNames).toEqual(['en-US-AriaNeural']);
-      expect(voicesParams.nameOptions.amazon.maleNames).toEqual(['Matthew']);
+      expect(voicesParams.nameOptions.google!.maleNames).toEqual(['en-US-Wavenet-A']);
+      expect(voicesParams.nameOptions.microsoft!.maleNames).toEqual(['en-US-AriaNeural']);
+      expect(voicesParams.nameOptions.amazon!.maleNames).toEqual(['Matthew']);
     });
 
     test('should handle voice parameters with HTTP proxy configuration', () => {
@@ -153,10 +153,10 @@ describe('TtsUniversal System Integration Tests', () => {
 
       expect(voicesParams).toBeDefined();
       expect(voicesParams.httpProxy).toBeDefined();
-      expect(voicesParams.httpProxy.google).toBeDefined();
+      expect(voicesParams.httpProxy!.google).toBeDefined();
 
-      const googleProxy = voicesParams.httpProxy.google!();
-      expect(googleProxy.headers['Authorization']).toBe('Bearer test-token');
+      const googleProxy = voicesParams.httpProxy!.google!();
+      expect(googleProxy.headers!['Authorization']).toBe('Bearer test-token');
     });
   });
 
@@ -274,22 +274,22 @@ describe('TtsUniversal System Integration Tests', () => {
       });
 
       // Validate each provider maintains independent configuration
-      expect(voicesParams.nameOptions.google.maleNames).toHaveLength(2);
-      expect(voicesParams.nameOptions.microsoft.maleNames).toHaveLength(1);
-      expect(voicesParams.nameOptions.amazon.maleNames).toHaveLength(3);
+      expect(voicesParams.nameOptions.google!.maleNames).toHaveLength(2);
+      expect(voicesParams.nameOptions.microsoft!.maleNames).toHaveLength(1);
+      expect(voicesParams.nameOptions.amazon!.maleNames).toHaveLength(3);
 
-      expect(voicesParams.nameOptions.google.femaleNames).toHaveLength(2);
-      expect(voicesParams.nameOptions.microsoft.femaleNames).toHaveLength(2);
-      expect(voicesParams.nameOptions.amazon.femaleNames).toHaveLength(3);
+      expect(voicesParams.nameOptions.google!.femaleNames).toHaveLength(2);
+      expect(voicesParams.nameOptions.microsoft!.femaleNames).toHaveLength(2);
+      expect(voicesParams.nameOptions.amazon!.femaleNames).toHaveLength(3);
 
       // Validate HTTP proxy consistency
-      const googleProxy = voicesParams.httpProxy.google!();
-      const microsoftProxy = voicesParams.httpProxy.microsoft!();
-      const amazonProxy = voicesParams.httpProxy.amazon!();
+      const googleProxy = voicesParams.httpProxy!.google!();
+      const microsoftProxy = voicesParams.httpProxy!.microsoft!();
+      const amazonProxy = voicesParams.httpProxy!.amazon!();
 
-      expect(googleProxy.headers['User-Agent']).toBe('TTS-Universal-Client/1.0');
-      expect(microsoftProxy.headers['User-Agent']).toBe('TTS-Universal-Client/1.0');
-      expect(amazonProxy.headers['User-Agent']).toBe('TTS-Universal-Client/1.0');
+      expect(googleProxy.headers!['User-Agent']).toBe('TTS-Universal-Client/1.0');
+      expect(microsoftProxy.headers!['User-Agent']).toBe('TTS-Universal-Client/1.0');
+      expect(amazonProxy.headers!['User-Agent']).toBe('TTS-Universal-Client/1.0');
     });
 
     test('should handle mixed configuration scenarios', () => {
@@ -309,16 +309,16 @@ describe('TtsUniversal System Integration Tests', () => {
       });
 
       // Google uses mapper for males
-      expect(voicesParams.nameOptions.google.maleNamesMapper).toBeDefined();
-      expect(voicesParams.nameOptions.google.maleNames).toBeUndefined();
+      expect(voicesParams.nameOptions.google!.maleNamesMapper).toBeDefined();
+      expect(voicesParams.nameOptions.google!.maleNames).toBeUndefined();
 
       // Microsoft uses array for females
-      expect(voicesParams.nameOptions.microsoft.femaleNames).toEqual(['en-US-JennyNeural']);
-      expect(voicesParams.nameOptions.microsoft.maleNames).toBeUndefined();
+      expect(voicesParams.nameOptions.microsoft!.femaleNames).toEqual(['en-US-JennyNeural']);
+      expect(voicesParams.nameOptions.microsoft!.maleNames).toBeUndefined();
 
       // Amazon uses both array and mapper
-      expect(voicesParams.nameOptions.amazon.maleNames).toEqual(['Matthew']);
-      expect(voicesParams.nameOptions.amazon.femaleNamesMapper).toBeDefined();
+      expect(voicesParams.nameOptions.amazon!.maleNames).toEqual(['Matthew']);
+      expect(voicesParams.nameOptions.amazon!.femaleNamesMapper).toBeDefined();
     });
   });
 

@@ -3,7 +3,7 @@ import { VoicesNameOptionsMicrosoft } from './voices_name_options.js';
 
 export class VoicesParamsMicrosoft {
   nameOptions: VoicesNameOptionsMicrosoft;
-  httpProxy: HttpProxyMapperBase;
+  httpProxy?: HttpProxyMapperBase;
 
   constructor({
     nameOptions,

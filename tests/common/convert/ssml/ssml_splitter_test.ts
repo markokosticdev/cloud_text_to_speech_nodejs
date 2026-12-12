@@ -16,7 +16,7 @@ describe('SsmlSplitter Tests', () => {
 
       expect(result.length).toBeGreaterThan(1);
       result.forEach((chunk) => {
-        expect(chunk.length).toBeLessThanOrEqual(options.splitLimit);
+        expect(chunk.length).toBeLessThanOrEqual(options.splitLimit ?? 0);
         expect(chunk).toContain('<speak>');
         expect(chunk).toContain('</speak>');
       });
@@ -60,7 +60,7 @@ describe('SsmlSplitter Tests', () => {
 
       expect(result.length).toBeGreaterThanOrEqual(1);
       result.forEach((chunk) => {
-        expect(chunk.length).toBeLessThanOrEqual(options.splitLimit);
+        expect(chunk.length).toBeLessThanOrEqual(options.splitLimit ?? 0);
       });
       
       // Verify break tag is preserved
@@ -76,7 +76,7 @@ describe('SsmlSplitter Tests', () => {
 
       expect(result.length).toBeGreaterThanOrEqual(1);
       result.forEach((chunk) => {
-        expect(chunk.length).toBeLessThanOrEqual(options.splitLimit);
+        expect(chunk.length).toBeLessThanOrEqual(options.splitLimit ?? 0);
       });
 
       // Verify emphasis tags are preserved
@@ -93,7 +93,7 @@ describe('SsmlSplitter Tests', () => {
 
       expect(result.length).toBeGreaterThanOrEqual(1);
       result.forEach((chunk) => {
-        expect(chunk.length).toBeLessThanOrEqual(options.splitLimit);
+        expect(chunk.length).toBeLessThanOrEqual(options.splitLimit ?? 0);
       });
 
       // Verify all tags are preserved
@@ -113,7 +113,7 @@ describe('SsmlSplitter Tests', () => {
 
       expect(result.length).toBeGreaterThanOrEqual(1);
       result.forEach((chunk) => {
-        expect(chunk.length).toBeLessThanOrEqual(options.splitLimit);
+        expect(chunk.length).toBeLessThanOrEqual(options.splitLimit ?? 0);
       });
     });
 
@@ -126,7 +126,7 @@ describe('SsmlSplitter Tests', () => {
 
       expect(result.length).toBeGreaterThan(1);
       result.forEach((chunk) => {
-        expect(chunk.length).toBeLessThanOrEqual(options.splitLimit);
+        expect(chunk.length).toBeLessThanOrEqual(options.splitLimit ?? 0);
       });
     });
   });
@@ -171,7 +171,7 @@ describe('SsmlSplitter Tests', () => {
       const result = SsmlSplitter.split(ssml, mockGoogleRootTemplate, options);
       expect(result).toBeDefined();
       result.forEach((chunk) => {
-        expect(chunk.length).toBeLessThanOrEqual(options.splitLimit);
+        expect(chunk.length).toBeLessThanOrEqual(options.splitLimit ?? 0);
       });
     });
 

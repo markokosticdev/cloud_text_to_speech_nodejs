@@ -228,8 +228,12 @@ export class AudioClientGoogle extends HttpClientBase {
    * ```
    */
   async send(requestConfig: AxiosRequestConfig): Promise<AxiosResponse> {
+    const header = this.header;
+    if (!header) {
+      throw new Error('Google authentication header is required');
+    }
     requestConfig.headers = requestConfig.headers || {};
-    requestConfig.headers[this.header.type] = this.header.headerValue;
+    requestConfig.headers[header.type] = header.headerValue;
     requestConfig.headers['Content-Type'] = 'application/json';
     return await this.client.request(requestConfig);
   }

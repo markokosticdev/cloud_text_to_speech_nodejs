@@ -272,11 +272,14 @@ export class RetryHandler {
     operation: () => Promise<T>,
     context?: string
   ): Promise<T> {
-    let lastError: TtsError;
+    let lastError: TtsError | undefined;
 
     for (let attempt = 0; attempt <= this.options.maxRetries; attempt++) {
       try {
         if (attempt > 0) {
+          if (!lastError) {
+            throw new Error('Retry state is missing the previous error');
+          }
           const delay = this.calculateDelay(attempt - 1, lastError);
           
           // Notify callback about retry attempt

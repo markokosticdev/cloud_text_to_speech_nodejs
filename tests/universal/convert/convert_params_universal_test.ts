@@ -173,18 +173,18 @@ describe('ConvertParamsUniversal Tests', () => {
       expect(params.audioOptions.audioFormatMapper).toBeDefined();
       expect(params.audioOptions.audioStreamFormatMapper).toBeDefined();
 
-      expect(params.audioOptions.audioFormatMapper.google).toBeUndefined();
-      expect(params.audioOptions.audioFormatMapper.microsoft).toBeUndefined();
-      expect(params.audioOptions.audioFormatMapper.amazon).toBeUndefined();
+      expect(params.audioOptions.audioFormatMapper!.google).toBeUndefined();
+      expect(params.audioOptions.audioFormatMapper!.microsoft).toBeUndefined();
+      expect(params.audioOptions.audioFormatMapper!.amazon).toBeUndefined();
 
       expect(
-        params.audioOptions.audioStreamFormatMapper.google,
+        params.audioOptions.audioStreamFormatMapper!.google,
       ).toBeUndefined();
       expect(
-        params.audioOptions.audioStreamFormatMapper.microsoft,
+        params.audioOptions.audioStreamFormatMapper!.microsoft,
       ).toBeUndefined();
       expect(
-        params.audioOptions.audioStreamFormatMapper.amazon,
+        params.audioOptions.audioStreamFormatMapper!.amazon,
       ).toBeUndefined();
     });
 
@@ -225,15 +225,15 @@ describe('ConvertParamsUniversal Tests', () => {
       expect(params.audioOptions.audioFormatMapper).toBeDefined();
       expect(params.audioOptions.audioStreamFormatMapper).toBeDefined();
 
-      expect(params.audioOptions.audioFormatMapper.google).toBeDefined();
-      expect(params.audioOptions.audioFormatMapper.microsoft).toBeDefined();
-      expect(params.audioOptions.audioFormatMapper.amazon).toBeDefined();
+      expect(params.audioOptions.audioFormatMapper!.google).toBeDefined();
+      expect(params.audioOptions.audioFormatMapper!.microsoft).toBeDefined();
+      expect(params.audioOptions.audioFormatMapper!.amazon).toBeDefined();
 
-      expect(params.audioOptions.audioStreamFormatMapper.google).toBeDefined();
+      expect(params.audioOptions.audioStreamFormatMapper!.google).toBeDefined();
       expect(
-        params.audioOptions.audioStreamFormatMapper.microsoft,
+        params.audioOptions.audioStreamFormatMapper!.microsoft,
       ).toBeDefined();
-      expect(params.audioOptions.audioStreamFormatMapper.amazon).toBeDefined();
+      expect(params.audioOptions.audioStreamFormatMapper!.amazon).toBeDefined();
     });
 
     test('should create with default audioOptions when not provided', () => {
@@ -249,18 +249,18 @@ describe('ConvertParamsUniversal Tests', () => {
       expect(params.audioOptions.audioFormatMapper).toBeDefined();
       expect(params.audioOptions.audioStreamFormatMapper).toBeDefined();
 
-      expect(params.audioOptions.audioFormatMapper.google).toBeUndefined();
-      expect(params.audioOptions.audioFormatMapper.microsoft).toBeUndefined();
-      expect(params.audioOptions.audioFormatMapper.amazon).toBeUndefined();
+      expect(params.audioOptions.audioFormatMapper!.google).toBeUndefined();
+      expect(params.audioOptions.audioFormatMapper!.microsoft).toBeUndefined();
+      expect(params.audioOptions.audioFormatMapper!.amazon).toBeUndefined();
 
       expect(
-        params.audioOptions.audioStreamFormatMapper.google,
+        params.audioOptions.audioStreamFormatMapper!.google,
       ).toBeUndefined();
       expect(
-        params.audioOptions.audioStreamFormatMapper.microsoft,
+        params.audioOptions.audioStreamFormatMapper!.microsoft,
       ).toBeUndefined();
       expect(
-        params.audioOptions.audioStreamFormatMapper.amazon,
+        params.audioOptions.audioStreamFormatMapper!.amazon,
       ).toBeUndefined();
     });
 
@@ -278,18 +278,18 @@ describe('ConvertParamsUniversal Tests', () => {
       expect(params.audioOptions.audioFormatMapper).toBeDefined();
       expect(params.audioOptions.audioStreamFormatMapper).toBeDefined();
 
-      expect(params.audioOptions.audioFormatMapper.google).toBeUndefined();
-      expect(params.audioOptions.audioFormatMapper.microsoft).toBeUndefined();
-      expect(params.audioOptions.audioFormatMapper.amazon).toBeUndefined();
+      expect(params.audioOptions.audioFormatMapper!.google).toBeUndefined();
+      expect(params.audioOptions.audioFormatMapper!.microsoft).toBeUndefined();
+      expect(params.audioOptions.audioFormatMapper!.amazon).toBeUndefined();
 
       expect(
-        params.audioOptions.audioStreamFormatMapper.google,
+        params.audioOptions.audioStreamFormatMapper!.google,
       ).toBeUndefined();
       expect(
-        params.audioOptions.audioStreamFormatMapper.microsoft,
+        params.audioOptions.audioStreamFormatMapper!.microsoft,
       ).toBeUndefined();
       expect(
-        params.audioOptions.audioStreamFormatMapper.amazon,
+        params.audioOptions.audioStreamFormatMapper!.amazon,
       ).toBeUndefined();
     });
   });
@@ -351,20 +351,20 @@ describe('ConvertParamsUniversal Tests', () => {
       expect(params.ssmlOptions.microsoft).toBeDefined();
       expect(params.ssmlOptions.amazon).toBeDefined();
 
-      expect(params.ssmlOptions.google.allowedElements).toEqual({
+      expect(params.ssmlOptions.google!.allowedElements).toEqual({
         break: ['time'],
       });
-      expect(params.ssmlOptions.google.splitLimit).toBe(4000);
+      expect(params.ssmlOptions.google!.splitLimit).toBe(4000);
 
-      expect(params.ssmlOptions.microsoft.allowedElements).toEqual({
+      expect(params.ssmlOptions.microsoft!.allowedElements).toEqual({
         break: ['time'],
       });
-      expect(params.ssmlOptions.microsoft.splitLimit).toBe(4000);
+      expect(params.ssmlOptions.microsoft!.splitLimit).toBe(4000);
 
-      expect(params.ssmlOptions.amazon.allowedElements).toEqual({
+      expect(params.ssmlOptions.amazon!.allowedElements).toEqual({
         break: ['time'],
       });
-      expect(params.ssmlOptions.amazon.splitLimit).toBe(4000);
+      expect(params.ssmlOptions.amazon!.splitLimit).toBe(4000);
     });
 
     test('should create with default ssmlOptions when not provided', () => {
@@ -379,14 +379,14 @@ describe('ConvertParamsUniversal Tests', () => {
       expect(params.ssmlOptions.microsoft).toBeDefined();
       expect(params.ssmlOptions.amazon).toBeDefined();
 
-      expect(params.ssmlOptions.google.allowedElements).toBeDefined();
-      expect(params.ssmlOptions.google.splitLimit).toBeDefined();
+      expect(params.ssmlOptions.google!.allowedElements).toBeDefined();
+      expect(params.ssmlOptions.google!.splitLimit).toBeDefined();
 
-      expect(params.ssmlOptions.microsoft.allowedElements).toBeDefined();
-      expect(params.ssmlOptions.microsoft.splitLimit).toBeDefined();
+      expect(params.ssmlOptions.microsoft!.allowedElements).toBeDefined();
+      expect(params.ssmlOptions.microsoft!.splitLimit).toBeDefined();
 
-      expect(params.ssmlOptions.amazon.allowedElements).toBeDefined();
-      expect(params.ssmlOptions.amazon.splitLimit).toBeDefined();
+      expect(params.ssmlOptions.amazon!.allowedElements).toBeDefined();
+      expect(params.ssmlOptions.amazon!.splitLimit).toBeDefined();
     });
   });
 
@@ -414,11 +414,11 @@ describe('ConvertParamsUniversal Tests', () => {
       expect(params.textOptions.microsoft).toBeDefined();
       expect(params.textOptions.amazon).toBeDefined();
 
-      expect(params.textOptions.google.splitLimit).toBe(5000);
+      expect(params.textOptions.google!.splitLimit).toBe(5000);
 
-      expect(params.textOptions.microsoft.splitLimit).toBe(5000);
+      expect(params.textOptions.microsoft!.splitLimit).toBe(5000);
 
-      expect(params.textOptions.amazon.splitLimit).toBe(5000);
+      expect(params.textOptions.amazon!.splitLimit).toBe(5000);
     });
 
     test('should create with default textOptions when not provided', () => {
@@ -433,11 +433,11 @@ describe('ConvertParamsUniversal Tests', () => {
       expect(params.textOptions.microsoft).toBeDefined();
       expect(params.textOptions.amazon).toBeDefined();
 
-      expect(params.textOptions.google.splitLimit).toBeDefined();
+      expect(params.textOptions.google!.splitLimit).toBeDefined();
 
-      expect(params.textOptions.microsoft.splitLimit).toBeDefined();
+      expect(params.textOptions.microsoft!.splitLimit).toBeDefined();
 
-      expect(params.textOptions.amazon.splitLimit).toBeDefined();
+      expect(params.textOptions.amazon!.splitLimit).toBeDefined();
     });
   });
 
@@ -473,9 +473,9 @@ describe('ConvertParamsUniversal Tests', () => {
 
       expect(params).toBeDefined();
       expect(params.httpProxy).toBeDefined();
-      expect(typeof params.httpProxy.google).toBe('function');
-      expect(typeof params.httpProxy.microsoft).toBe('function');
-      expect(typeof params.httpProxy.amazon).toBe('function');
+      expect(typeof params.httpProxy!.google).toBe('function');
+      expect(typeof params.httpProxy!.microsoft).toBe('function');
+      expect(typeof params.httpProxy!.amazon).toBe('function');
     });
   });
 
@@ -492,8 +492,8 @@ describe('ConvertParamsUniversal Tests', () => {
 
       expect(googleParams).toBeDefined();
       expect(googleParams.voice).toBeDefined();
-      expect(googleParams.voice.code).toBe('voiceIdCode');
-      expect(googleParams.voice.name).toBe('John');
+      expect(googleParams.voice!.code).toBe('voiceIdCode');
+      expect(googleParams.voice!.name).toBe('John');
       expect(googleParams.ssml).toBe('<speak>Hello World</speak>');
       expect(googleParams.rate).toBe('slow');
       expect(googleParams.pitch).toBe('high');
@@ -515,8 +515,8 @@ describe('ConvertParamsUniversal Tests', () => {
 
       expect(microsoftParams).toBeDefined();
       expect(microsoftParams.voice).toBeDefined();
-      expect(microsoftParams.voice.code).toBe('voiceIdCode');
-      expect(microsoftParams.voice.name).toBe('John');
+      expect(microsoftParams.voice!.code).toBe('voiceIdCode');
+      expect(microsoftParams.voice!.name).toBe('John');
       expect(microsoftParams.text).toBe('Hello World');
       expect(microsoftParams.rate).toBe('fast');
       expect(microsoftParams.pitch).toBe('low');
@@ -538,8 +538,8 @@ describe('ConvertParamsUniversal Tests', () => {
 
       expect(amazonParams).toBeDefined();
       expect(amazonParams.voice).toBeDefined();
-      expect(amazonParams.voice.code).toBe('voiceIdCode');
-      expect(amazonParams.voice.name).toBe('John');
+      expect(amazonParams.voice!.code).toBe('voiceIdCode');
+      expect(amazonParams.voice!.name).toBe('John');
       expect(amazonParams.textChunks).toEqual(['Hello', 'World']);
       expect(amazonParams.rate).toBe('medium');
       expect(amazonParams.pitch).toBe('default');
@@ -570,22 +570,22 @@ describe('ConvertParamsUniversal Tests', () => {
       const amazonParams = ConvertParamsMapper.toAmazon(universalParams);
 
       // Check Google mapping
-      expect(googleParams.voice.code).toBe('en-US-AriaNeural');
-      expect(googleParams.voice.name).toBe('Aria');
-      expect(googleParams.voice.gender).toBe('Female');
-      expect(googleParams.voice.locale.code).toBe('en-US');
+      expect(googleParams.voice!.code).toBe('en-US-AriaNeural');
+      expect(googleParams.voice!.name).toBe('Aria');
+      expect(googleParams.voice!.gender).toBe('Female');
+      expect(googleParams.voice!.locale.code).toBe('en-US');
 
       // Check Microsoft mapping
-      expect(microsoftParams.voice.code).toBe('en-US-AriaNeural');
-      expect(microsoftParams.voice.name).toBe('Aria');
-      expect(microsoftParams.voice.gender).toBe('Female');
-      expect(microsoftParams.voice.locale.code).toBe('en-US');
+      expect(microsoftParams.voice!.code).toBe('en-US-AriaNeural');
+      expect(microsoftParams.voice!.name).toBe('Aria');
+      expect(microsoftParams.voice!.gender).toBe('Female');
+      expect(microsoftParams.voice!.locale.code).toBe('en-US');
 
       // Check Amazon mapping
-      expect(amazonParams.voice.code).toBe('en-US-AriaNeural');
-      expect(amazonParams.voice.name).toBe('Aria');
-      expect(amazonParams.voice.gender).toBe('Female');
-      expect(amazonParams.voice.locale.code).toBe('en-US');
+      expect(amazonParams.voice!.code).toBe('en-US-AriaNeural');
+      expect(amazonParams.voice!.name).toBe('Aria');
+      expect(amazonParams.voice!.gender).toBe('Female');
+      expect(amazonParams.voice!.locale.code).toBe('en-US');
     });
   });
 
@@ -723,9 +723,9 @@ describe('ConvertParamsUniversal Tests', () => {
       expect(microsoftParams.ssmlOptions.splitLimit).toBe(250);
       expect(amazonParams.ssmlOptions.splitLimit).toBe(200);
 
-      expect(googleParams.ssmlOptions.allowedElements.break).toEqual(['time']);
-      expect(microsoftParams.ssmlOptions.allowedElements.emphasis).toEqual(['level']);
-      expect(amazonParams.ssmlOptions.allowedElements.break).toEqual(['time']);
+      expect(googleParams.ssmlOptions.allowedElements!.break).toEqual(['time']);
+      expect(microsoftParams.ssmlOptions.allowedElements!.emphasis).toEqual(['level']);
+      expect(amazonParams.ssmlOptions.allowedElements!.break).toEqual(['time']);
     });
 
     test('should preserve SSML tags through universal conversion', () => {
@@ -904,7 +904,7 @@ describe('ConvertParamsUniversal Tests', () => {
 
       // Mapped parameters should preserve empty code
       const googleParams = ConvertParamsMapper.toGoogle(universalParams);
-      expect(googleParams.voice.code).toBe('');
+      expect(googleParams.voice!.code).toBe('');
     });
 
     test('should handle complex parameter combinations', () => {

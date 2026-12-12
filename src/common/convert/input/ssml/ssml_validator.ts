@@ -429,7 +429,7 @@ export class SsmlValidator {
     } catch (error) {
       errors.push({
         code: 'VALIDATION_ERROR',
-        message: `Validation failed: ${error.message}`,
+        message: `Validation failed: ${error instanceof Error ? error.message : String(error)}`,
         severity: 'error',
         suggestion: 'Check SSML syntax and structure'
       });

@@ -343,7 +343,11 @@ export class SsmlSplitter {
     const rootTemplateMinimized = (ssml: string): string =>
       SsmlMinimizer.minimize(rootTemplate(ssml));
     const rootTemplateLength = rootTemplateMinimized('').length;
-    const adjustedSplitLimit = options.splitLimit - rootTemplateLength;
+    const splitLimit = options.splitLimit;
+    if (splitLimit == null) {
+      throw new Error('SSML split limit is required');
+    }
+    const adjustedSplitLimit = splitLimit - rootTemplateLength;
     const minimumContentLength = 50;
 
     if (adjustedSplitLimit <= minimumContentLength) {
@@ -360,6 +364,9 @@ export class SsmlSplitter {
 
     const document = new DOMParser().parseFromString(ssml, 'text/xml');
     const rootElement = document.documentElement;
+    if (!rootElement) {
+      return [];
+    }
 
     const chunks: string[] = [];
     let currentChunk: string = '';

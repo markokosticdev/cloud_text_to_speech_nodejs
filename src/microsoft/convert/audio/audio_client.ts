@@ -23,8 +23,12 @@ export class AudioClientMicrosoft extends HttpClientBase {
   }
 
   async send(requestConfig: AxiosRequestConfig): Promise<AxiosResponse> {
+    const header = this.header;
+    if (!header) {
+      throw new Error('Microsoft authentication header is required');
+    }
     requestConfig.headers = requestConfig.headers || {};
-    requestConfig.headers[this.header.type] = this.header.headerValue;
+    requestConfig.headers[header.type] = header.headerValue;
     requestConfig.headers[this._audioTypeHeader.type] =
       this._audioTypeHeader.value;
     requestConfig.headers['Content-Type'] = 'application/ssml+xml';

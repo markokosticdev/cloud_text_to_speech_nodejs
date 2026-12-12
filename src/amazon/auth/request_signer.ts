@@ -1,4 +1,4 @@
-import { AxiosInstance } from 'axios';
+import { AxiosInstance, InternalAxiosRequestConfig } from 'axios';
 import {
   aws4Interceptor,
   CredentialsProvider,
@@ -39,11 +39,13 @@ export function installAmazonRequestSigner(client: AxiosInstance): void {
   }
 
   signedClients.add(client);
-  client.interceptors.request.use(
-    aws4Interceptor({
-      instance: client,
-      options: signingOptions,
-      credentials: credentialsProvider,
-    }),
-  );
+  // aws4-axios resolves Axios types through a different module instance.
+  const signRequest = aws4Interceptor({
+    instance: client as never,
+    options: signingOptions,
+    credentials: credentialsProvider,
+  }) as (
+    config: InternalAxiosRequestConfig,
+  ) => Promise<InternalAxiosRequestConfig>;
+  client.interceptors.request.use(signRequest);
 }

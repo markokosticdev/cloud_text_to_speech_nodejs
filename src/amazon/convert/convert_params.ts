@@ -19,7 +19,7 @@ export class ConvertParamsAmazon {
   processOptions: ConvertProcessOptionsAmazon;
   ssmlOptions: ConvertSsmlOptionsAmazon;
   textOptions: ConvertTextOptionsAmazon;
-  httpProxy: HttpProxyMapperBase;
+  httpProxy?: HttpProxyMapperBase;
 
   constructor({
     voice,

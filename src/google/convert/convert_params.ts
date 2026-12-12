@@ -185,7 +185,7 @@ export class ConvertParamsGoogle {
   textOptions: ConvertTextOptionsGoogle;
   
   /** HTTP proxy configuration for requests */
-  httpProxy: HttpProxyMapperBase;
+  httpProxy?: HttpProxyMapperBase;
 
   /**
    * Creates new Google TTS conversion parameters with validation

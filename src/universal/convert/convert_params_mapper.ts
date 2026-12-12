@@ -32,13 +32,12 @@ export class ConvertParamsMapper {
       rate: universalParams.rate,
       pitch: universalParams.pitch,
       audioOptions: new ConvertAudioOptionsGoogle({
-        audioFormat: universalParams.audioOptions.audioFormatMapper.toGoogle(
+        audioFormat: audioMappers(universalParams).format.toGoogle(
           universalParams.audioOptions.audioFormat,
         ),
-        audioStreamFormat:
-          universalParams.audioOptions.audioStreamFormatMapper.toGoogle(
-            universalParams.audioOptions.audioStreamFormat,
-          ),
+        audioStreamFormat: audioMappers(universalParams).stream.toGoogle(
+          universalParams.audioOptions.audioStreamFormat,
+        ),
       }),
       processOptions: new ConvertProcessOptionsGoogle({
         processAsync: universalParams.processOptions.processAsync,
@@ -73,13 +72,12 @@ export class ConvertParamsMapper {
       rate: universalParams.rate,
       pitch: universalParams.pitch,
       audioOptions: new ConvertAudioOptionsMicrosoft({
-        audioFormat: universalParams.audioOptions.audioFormatMapper.toMicrosoft(
+        audioFormat: audioMappers(universalParams).format.toMicrosoft(
           universalParams.audioOptions.audioFormat,
         ),
-        audioStreamFormat:
-          universalParams.audioOptions.audioStreamFormatMapper.toMicrosoft(
-            universalParams.audioOptions.audioStreamFormat,
-          ),
+        audioStreamFormat: audioMappers(universalParams).stream.toMicrosoft(
+          universalParams.audioOptions.audioStreamFormat,
+        ),
       }),
       processOptions: new ConvertProcessOptionsMicrosoft({
         processAsync: universalParams.processOptions.processAsync,
@@ -114,13 +112,12 @@ export class ConvertParamsMapper {
       rate: universalParams.rate,
       pitch: universalParams.pitch,
       audioOptions: new ConvertAudioOptionsAmazon({
-        audioFormat: universalParams.audioOptions.audioFormatMapper.toAmazon(
+        audioFormat: audioMappers(universalParams).format.toAmazon(
           universalParams.audioOptions.audioFormat,
         ),
-        audioStreamFormat:
-          universalParams.audioOptions.audioStreamFormatMapper.toAmazon(
-            universalParams.audioOptions.audioStreamFormat,
-          ),
+        audioStreamFormat: audioMappers(universalParams).stream.toAmazon(
+          universalParams.audioOptions.audioStreamFormat,
+        ),
       }),
       processOptions: new ConvertProcessOptionsAmazon({
         processAsync: universalParams.processOptions.processAsync,
@@ -135,4 +132,20 @@ export class ConvertParamsMapper {
       httpProxy: universalParams.httpProxy?.amazon,
     });
   }
+}
+
+function audioMappers(params: ConvertParamsUniversal): {
+  format: NonNullable<
+    ConvertParamsUniversal['audioOptions']['audioFormatMapper']
+  >;
+  stream: NonNullable<
+    ConvertParamsUniversal['audioOptions']['audioStreamFormatMapper']
+  >;
+} {
+  const format = params.audioOptions.audioFormatMapper;
+  const stream = params.audioOptions.audioStreamFormatMapper;
+  if (!format || !stream) {
+    throw new Error('Audio format mappers are required');
+  }
+  return { format, stream };
 }

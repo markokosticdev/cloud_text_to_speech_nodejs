@@ -451,7 +451,8 @@ export function validateAmazonSsmlAttributeValue(
     return true; // No specific validation rules
   }
 
-  const validation = rules.validation[attributeName];
+  const validationMap = rules.validation as Record<string, unknown>;
+  const validation = validationMap[attributeName];
   if (!validation) {
     return true; // No validation for this attribute
   }

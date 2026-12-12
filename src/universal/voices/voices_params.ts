@@ -8,7 +8,7 @@ import { VoicesNameOptionsAmazon } from '../../amazon/voices/voices_name_options
 
 export class VoicesParamsUniversal {
   nameOptions: VoicesNameOptionsUniversal;
-  httpProxy: HttpProxyMapperOptionsUniversal;
+  httpProxy?: HttpProxyMapperOptionsUniversal;
 
   constructor({
     nameOptions,

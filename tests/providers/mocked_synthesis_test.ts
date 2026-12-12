@@ -28,7 +28,7 @@ describe('Mocked provider synthesis', () => {
     jest.spyOn(axios, 'create').mockImplementation((config) =>
       originalCreate({
         ...config,
-        adapter: (requestConfig) => {
+        adapter: (requestConfig: InternalAxiosRequestConfig) => {
           captured.push(requestConfig);
           const body = jsonBody(requestConfig);
           const bytes = body.includes('Beta') ? [5, 6] : [1, 2, 3];
@@ -86,7 +86,7 @@ describe('Mocked provider synthesis', () => {
     jest.spyOn(axios, 'create').mockImplementation((config) =>
       originalCreate({
         ...config,
-        adapter: (requestConfig) => {
+        adapter: (requestConfig: InternalAxiosRequestConfig) => {
           captured.push(requestConfig);
           const payload = Buffer.from(
             JSON.stringify({
@@ -146,7 +146,7 @@ describe('Mocked provider synthesis', () => {
     jest.spyOn(axios, 'create').mockImplementation((config) =>
       originalCreate({
         ...config,
-        adapter: (requestConfig) => {
+        adapter: (requestConfig: InternalAxiosRequestConfig) => {
           captured.push(requestConfig);
           const body = String(requestConfig.data);
           const bytes = body.includes('Beta')

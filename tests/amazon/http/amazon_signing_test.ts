@@ -162,7 +162,7 @@ describe('Amazon request signing', () => {
       .mockImplementation((config) => {
         const instance = originalCreate({
           ...config,
-          adapter: (requestConfig) => {
+          adapter: (requestConfig: InternalAxiosRequestConfig) => {
             captured.push(requestConfig);
             const body = String(requestConfig.data);
             const bytes = body.includes('Beta')

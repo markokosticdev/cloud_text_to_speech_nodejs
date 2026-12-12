@@ -376,19 +376,18 @@ export class VoiceLocaleHelpers {
     }
 
     // Apply language code mapping
-    if (languageCodeMap[languageCode]) {
+    if (languageCode && languageCodeMap[languageCode]) {
       languageCode = languageCodeMap[languageCode];
     }
 
-    // Apply country code mapping
-    if (countryCodeMap[countryCode]) {
-      countryCode = countryCodeMap[countryCode];
+    if (countryCode && countryCodeMap[countryCode]) {
+      countryCode = countryCodeMap[countryCode] ?? undefined;
     }
 
     return Locale.fromSubtags({
       languageCode: languageCode || 'en',
-      scriptCode: scriptCode || null,
-      countryCode: countryCode || null,
+      scriptCode,
+      countryCode,
     });
   }
 

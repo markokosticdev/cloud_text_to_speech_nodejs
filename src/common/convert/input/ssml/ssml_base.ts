@@ -334,6 +334,9 @@ export abstract class SsmlBase<V, O extends SsmlOptions> {
    * ```
    */
   get rawSsml(): string {
+    if (!this.ssml) {
+      return '';
+    }
     return this.ssmlRootTemplate(this.ssml);
   }
 
@@ -467,8 +470,13 @@ export abstract class SsmlBase<V, O extends SsmlOptions> {
         this._validateSsml(this.ssml);
       }
 
+      const ssml = this.ssml;
+      if (!ssml) {
+        throw new Error('Either input or ssmlChunks must be provided.');
+      }
+
       const sanitizedSsml = SsmlSanitizer.sanitize(
-        this.ssml,
+        ssml,
         this.allowedElements,
       );
       const minimizedSsml = SsmlMinimizer.minimize(sanitizedSsml);
@@ -575,7 +583,7 @@ export abstract class SsmlBase<V, O extends SsmlOptions> {
         this._handleValidationWarnings(validationResult);
       }
     } catch (error) {
-      const message = `SSML validation failed: ${error.message}`;
+      const message = `SSML validation failed: ${error instanceof Error ? error.message : String(error)}`;
       
       if (this.options.validation.mode === 'strict') {
         throw new Error(message);

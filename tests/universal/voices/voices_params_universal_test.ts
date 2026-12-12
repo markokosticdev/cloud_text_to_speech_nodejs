@@ -29,12 +29,12 @@ describe('VoicesParamsUniversal Tests', () => {
       expect(params.nameOptions.google).toBeDefined();
       expect(params.nameOptions.microsoft).toBeDefined();
       expect(params.nameOptions.amazon).toBeDefined();
-      expect(params.nameOptions.google.maleNames).toBeDefined();
-      expect(params.nameOptions.google.femaleNames).toBeDefined();
-      expect(params.nameOptions.microsoft.maleNames).toBeUndefined();
-      expect(params.nameOptions.microsoft.femaleNames).toBeUndefined();
-      expect(params.nameOptions.amazon.maleNames).toBeUndefined();
-      expect(params.nameOptions.amazon.femaleNames).toBeUndefined();
+      expect(params.nameOptions.google!.maleNames).toBeDefined();
+      expect(params.nameOptions.google!.femaleNames).toBeDefined();
+      expect(params.nameOptions.microsoft!.maleNames).toBeUndefined();
+      expect(params.nameOptions.microsoft!.femaleNames).toBeUndefined();
+      expect(params.nameOptions.amazon!.maleNames).toBeUndefined();
+      expect(params.nameOptions.amazon!.femaleNames).toBeUndefined();
     });
 
     test('should create with maleNames and femaleNamesMapper present, ensuring the constraint is followed', () => {
@@ -61,24 +61,24 @@ describe('VoicesParamsUniversal Tests', () => {
       expect(params.nameOptions.microsoft).toBeDefined();
       expect(params.nameOptions.amazon).toBeDefined();
 
-      expect(params.nameOptions.google.maleNames).toEqual(['John', 'Mike']);
-      expect(params.nameOptions.google.maleNamesMapper).toBeUndefined();
-      expect(params.nameOptions.google.femaleNames).toBeUndefined();
-      expect(typeof params.nameOptions.google.femaleNamesMapper).toBe(
+      expect(params.nameOptions.google!.maleNames).toEqual(['John', 'Mike']);
+      expect(params.nameOptions.google!.maleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.google!.femaleNames).toBeUndefined();
+      expect(typeof params.nameOptions.google!.femaleNamesMapper).toBe(
         'function',
       );
 
-      expect(params.nameOptions.microsoft.maleNames).toEqual(['John', 'Mike']);
-      expect(params.nameOptions.microsoft.maleNamesMapper).toBeUndefined();
-      expect(params.nameOptions.microsoft.femaleNames).toBeUndefined();
-      expect(typeof params.nameOptions.microsoft.femaleNamesMapper).toBe(
+      expect(params.nameOptions.microsoft!.maleNames).toEqual(['John', 'Mike']);
+      expect(params.nameOptions.microsoft!.maleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.microsoft!.femaleNames).toBeUndefined();
+      expect(typeof params.nameOptions.microsoft!.femaleNamesMapper).toBe(
         'function',
       );
 
-      expect(params.nameOptions.amazon.maleNames).toEqual(['John', 'Mike']);
-      expect(params.nameOptions.amazon.maleNamesMapper).toBeUndefined();
-      expect(params.nameOptions.amazon.femaleNames).toBeUndefined();
-      expect(typeof params.nameOptions.amazon.femaleNamesMapper).toBe(
+      expect(params.nameOptions.amazon!.maleNames).toEqual(['John', 'Mike']);
+      expect(params.nameOptions.amazon!.maleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.amazon!.femaleNames).toBeUndefined();
+      expect(typeof params.nameOptions.amazon!.femaleNamesMapper).toBe(
         'function',
       );
     });
@@ -107,25 +107,25 @@ describe('VoicesParamsUniversal Tests', () => {
       expect(params.nameOptions.microsoft).toBeDefined();
       expect(params.nameOptions.amazon).toBeDefined();
 
-      expect(params.nameOptions.google.maleNames).toBeUndefined();
-      expect(typeof params.nameOptions.google.maleNamesMapper).toBe('function');
-      expect(params.nameOptions.google.femaleNames).toEqual(['Anna', 'Maria']);
-      expect(params.nameOptions.google.femaleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.google!.maleNames).toBeUndefined();
+      expect(typeof params.nameOptions.google!.maleNamesMapper).toBe('function');
+      expect(params.nameOptions.google!.femaleNames).toEqual(['Anna', 'Maria']);
+      expect(params.nameOptions.google!.femaleNamesMapper).toBeUndefined();
 
-      expect(params.nameOptions.microsoft.maleNames).toBeUndefined();
-      expect(typeof params.nameOptions.microsoft.maleNamesMapper).toBe(
+      expect(params.nameOptions.microsoft!.maleNames).toBeUndefined();
+      expect(typeof params.nameOptions.microsoft!.maleNamesMapper).toBe(
         'function',
       );
-      expect(params.nameOptions.microsoft.femaleNames).toEqual([
+      expect(params.nameOptions.microsoft!.femaleNames).toEqual([
         'Anna',
         'Maria',
       ]);
-      expect(params.nameOptions.microsoft.femaleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.microsoft!.femaleNamesMapper).toBeUndefined();
 
-      expect(params.nameOptions.amazon.maleNames).toBeUndefined();
-      expect(typeof params.nameOptions.amazon.maleNamesMapper).toBe('function');
-      expect(params.nameOptions.amazon.femaleNames).toEqual(['Anna', 'Maria']);
-      expect(params.nameOptions.amazon.femaleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.amazon!.maleNames).toBeUndefined();
+      expect(typeof params.nameOptions.amazon!.maleNamesMapper).toBe('function');
+      expect(params.nameOptions.amazon!.femaleNames).toEqual(['Anna', 'Maria']);
+      expect(params.nameOptions.amazon!.femaleNamesMapper).toBeUndefined();
     });
 
     test('should create with only maleNames present', () => {
@@ -149,20 +149,20 @@ describe('VoicesParamsUniversal Tests', () => {
       expect(params.nameOptions.microsoft).toBeDefined();
       expect(params.nameOptions.amazon).toBeDefined();
 
-      expect(params.nameOptions.google.maleNames).toEqual(['John', 'Mike']);
-      expect(params.nameOptions.google.maleNamesMapper).toBeUndefined();
-      expect(params.nameOptions.google.femaleNames).toEqual(VoiceNames.female);
-      expect(params.nameOptions.google.femaleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.google!.maleNames).toEqual(['John', 'Mike']);
+      expect(params.nameOptions.google!.maleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.google!.femaleNames).toEqual(VoiceNames.female);
+      expect(params.nameOptions.google!.femaleNamesMapper).toBeUndefined();
 
-      expect(params.nameOptions.microsoft.maleNames).toEqual(['John', 'Mike']);
-      expect(params.nameOptions.microsoft.maleNamesMapper).toBeUndefined();
-      expect(params.nameOptions.microsoft.femaleNames).toBeUndefined();
-      expect(params.nameOptions.microsoft.femaleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.microsoft!.maleNames).toEqual(['John', 'Mike']);
+      expect(params.nameOptions.microsoft!.maleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.microsoft!.femaleNames).toBeUndefined();
+      expect(params.nameOptions.microsoft!.femaleNamesMapper).toBeUndefined();
 
-      expect(params.nameOptions.amazon.maleNames).toEqual(['John', 'Mike']);
-      expect(params.nameOptions.amazon.maleNamesMapper).toBeUndefined();
-      expect(params.nameOptions.amazon.femaleNames).toBeUndefined();
-      expect(params.nameOptions.amazon.femaleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.amazon!.maleNames).toEqual(['John', 'Mike']);
+      expect(params.nameOptions.amazon!.maleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.amazon!.femaleNames).toBeUndefined();
+      expect(params.nameOptions.amazon!.femaleNamesMapper).toBeUndefined();
     });
 
     test('should create with only maleNamesMapper present', () => {
@@ -186,22 +186,22 @@ describe('VoicesParamsUniversal Tests', () => {
       expect(params.nameOptions.microsoft).toBeDefined();
       expect(params.nameOptions.amazon).toBeDefined();
 
-      expect(params.nameOptions.google.maleNames).toBeUndefined();
-      expect(typeof params.nameOptions.google.maleNamesMapper).toBe('function');
-      expect(params.nameOptions.google.femaleNames).toEqual(VoiceNames.female);
-      expect(params.nameOptions.google.femaleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.google!.maleNames).toBeUndefined();
+      expect(typeof params.nameOptions.google!.maleNamesMapper).toBe('function');
+      expect(params.nameOptions.google!.femaleNames).toEqual(VoiceNames.female);
+      expect(params.nameOptions.google!.femaleNamesMapper).toBeUndefined();
 
-      expect(params.nameOptions.microsoft.maleNames).toBeUndefined();
-      expect(typeof params.nameOptions.microsoft.maleNamesMapper).toBe(
+      expect(params.nameOptions.microsoft!.maleNames).toBeUndefined();
+      expect(typeof params.nameOptions.microsoft!.maleNamesMapper).toBe(
         'function',
       );
-      expect(params.nameOptions.microsoft.femaleNames).toBeUndefined();
-      expect(params.nameOptions.microsoft.femaleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.microsoft!.femaleNames).toBeUndefined();
+      expect(params.nameOptions.microsoft!.femaleNamesMapper).toBeUndefined();
 
-      expect(params.nameOptions.amazon.maleNames).toBeUndefined();
-      expect(typeof params.nameOptions.amazon.maleNamesMapper).toBe('function');
-      expect(params.nameOptions.amazon.femaleNames).toBeUndefined();
-      expect(params.nameOptions.amazon.femaleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.amazon!.maleNames).toBeUndefined();
+      expect(typeof params.nameOptions.amazon!.maleNamesMapper).toBe('function');
+      expect(params.nameOptions.amazon!.femaleNames).toBeUndefined();
+      expect(params.nameOptions.amazon!.femaleNamesMapper).toBeUndefined();
     });
 
     test('should create with only femaleNames present', () => {
@@ -225,20 +225,20 @@ describe('VoicesParamsUniversal Tests', () => {
       expect(params.nameOptions.microsoft).toBeDefined();
       expect(params.nameOptions.amazon).toBeDefined();
 
-      expect(params.nameOptions.amazon.femaleNames).toEqual(['Anna', 'Maria']);
-      expect(params.nameOptions.amazon.femaleNamesMapper).toBeUndefined();
-      expect(params.nameOptions.google.maleNames).toEqual(VoiceNames.male);
-      expect(params.nameOptions.google.maleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.amazon!.femaleNames).toEqual(['Anna', 'Maria']);
+      expect(params.nameOptions.amazon!.femaleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.google!.maleNames).toEqual(VoiceNames.male);
+      expect(params.nameOptions.google!.maleNamesMapper).toBeUndefined();
 
-      expect(params.nameOptions.amazon.femaleNames).toEqual(['Anna', 'Maria']);
-      expect(params.nameOptions.amazon.femaleNamesMapper).toBeUndefined();
-      expect(params.nameOptions.microsoft.maleNames).toBeUndefined();
-      expect(params.nameOptions.microsoft.maleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.amazon!.femaleNames).toEqual(['Anna', 'Maria']);
+      expect(params.nameOptions.amazon!.femaleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.microsoft!.maleNames).toBeUndefined();
+      expect(params.nameOptions.microsoft!.maleNamesMapper).toBeUndefined();
 
-      expect(params.nameOptions.amazon.femaleNames).toEqual(['Anna', 'Maria']);
-      expect(params.nameOptions.amazon.femaleNamesMapper).toBeUndefined();
-      expect(params.nameOptions.amazon.maleNames).toBeUndefined();
-      expect(params.nameOptions.amazon.maleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.amazon!.femaleNames).toEqual(['Anna', 'Maria']);
+      expect(params.nameOptions.amazon!.femaleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.amazon!.maleNames).toBeUndefined();
+      expect(params.nameOptions.amazon!.maleNamesMapper).toBeUndefined();
     });
 
     test('should create with only femaleNamesMapper present', () => {
@@ -262,26 +262,26 @@ describe('VoicesParamsUniversal Tests', () => {
       expect(params.nameOptions.microsoft).toBeDefined();
       expect(params.nameOptions.amazon).toBeDefined();
 
-      expect(params.nameOptions.amazon.femaleNames).toBeUndefined();
-      expect(typeof params.nameOptions.amazon.femaleNamesMapper).toBe(
+      expect(params.nameOptions.amazon!.femaleNames).toBeUndefined();
+      expect(typeof params.nameOptions.amazon!.femaleNamesMapper).toBe(
         'function',
       );
-      expect(params.nameOptions.google.maleNames).toEqual(VoiceNames.male);
-      expect(params.nameOptions.google.maleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.google!.maleNames).toEqual(VoiceNames.male);
+      expect(params.nameOptions.google!.maleNamesMapper).toBeUndefined();
 
-      expect(params.nameOptions.amazon.femaleNames).toBeUndefined();
-      expect(typeof params.nameOptions.amazon.femaleNamesMapper).toBe(
+      expect(params.nameOptions.amazon!.femaleNames).toBeUndefined();
+      expect(typeof params.nameOptions.amazon!.femaleNamesMapper).toBe(
         'function',
       );
-      expect(params.nameOptions.microsoft.maleNames).toBeUndefined();
-      expect(params.nameOptions.microsoft.maleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.microsoft!.maleNames).toBeUndefined();
+      expect(params.nameOptions.microsoft!.maleNamesMapper).toBeUndefined();
 
-      expect(params.nameOptions.amazon.femaleNames).toBeUndefined();
-      expect(typeof params.nameOptions.amazon.femaleNamesMapper).toBe(
+      expect(params.nameOptions.amazon!.femaleNames).toBeUndefined();
+      expect(typeof params.nameOptions.amazon!.femaleNamesMapper).toBe(
         'function',
       );
-      expect(params.nameOptions.amazon.maleNames).toBeUndefined();
-      expect(params.nameOptions.amazon.maleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.amazon!.maleNames).toBeUndefined();
+      expect(params.nameOptions.amazon!.maleNamesMapper).toBeUndefined();
     });
 
     test('should create with neither maleNames/maleNamesMapper nor femaleNames/femaleNamesMapper', () => {
@@ -299,20 +299,20 @@ describe('VoicesParamsUniversal Tests', () => {
       expect(params.nameOptions.microsoft).toBeDefined();
       expect(params.nameOptions.amazon).toBeDefined();
 
-      expect(params.nameOptions.google.maleNames).toEqual(VoiceNames.male);
-      expect(params.nameOptions.google.maleNamesMapper).toBeUndefined();
-      expect(params.nameOptions.google.femaleNames).toEqual(VoiceNames.female);
-      expect(params.nameOptions.google.femaleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.google!.maleNames).toEqual(VoiceNames.male);
+      expect(params.nameOptions.google!.maleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.google!.femaleNames).toEqual(VoiceNames.female);
+      expect(params.nameOptions.google!.femaleNamesMapper).toBeUndefined();
 
-      expect(params.nameOptions.microsoft.maleNames).toBeUndefined();
-      expect(params.nameOptions.microsoft.maleNamesMapper).toBeUndefined();
-      expect(params.nameOptions.microsoft.femaleNames).toBeUndefined();
-      expect(params.nameOptions.microsoft.femaleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.microsoft!.maleNames).toBeUndefined();
+      expect(params.nameOptions.microsoft!.maleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.microsoft!.femaleNames).toBeUndefined();
+      expect(params.nameOptions.microsoft!.femaleNamesMapper).toBeUndefined();
 
-      expect(params.nameOptions.amazon.maleNames).toBeUndefined();
-      expect(params.nameOptions.amazon.maleNamesMapper).toBeUndefined();
-      expect(params.nameOptions.amazon.femaleNames).toBeUndefined();
-      expect(params.nameOptions.amazon.femaleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.amazon!.maleNames).toBeUndefined();
+      expect(params.nameOptions.amazon!.maleNamesMapper).toBeUndefined();
+      expect(params.nameOptions.amazon!.femaleNames).toBeUndefined();
+      expect(params.nameOptions.amazon!.femaleNamesMapper).toBeUndefined();
     });
   });
 
@@ -346,9 +346,9 @@ describe('VoicesParamsUniversal Tests', () => {
 
       expect(params).toBeDefined();
       expect(params.httpProxy).toBeDefined();
-      expect(typeof params.httpProxy.google).toBe('function');
-      expect(typeof params.httpProxy.microsoft).toBe('function');
-      expect(typeof params.httpProxy.amazon).toBe('function');
+      expect(typeof params.httpProxy!.google).toBe('function');
+      expect(typeof params.httpProxy!.microsoft).toBe('function');
+      expect(typeof params.httpProxy!.amazon).toBe('function');
     });
   });
 
@@ -473,14 +473,14 @@ describe('VoicesParamsUniversal Tests', () => {
         nameOptions: nameOptions,
       });
 
-      expect(params.nameOptions.google.maleNamesMapper).toBeDefined();
-      expect(params.nameOptions.microsoft.maleNamesMapper).toBeDefined();
-      expect(params.nameOptions.amazon.maleNamesMapper).toBeDefined();
+      expect(params.nameOptions.google!.maleNamesMapper).toBeDefined();
+      expect(params.nameOptions.microsoft!.maleNamesMapper).toBeDefined();
+      expect(params.nameOptions.amazon!.maleNamesMapper).toBeDefined();
 
       // Test mapper functions with properly typed voices
-      expect(params.nameOptions.google.maleNamesMapper).toBeDefined();
-      expect(params.nameOptions.microsoft.maleNamesMapper).toBeDefined();
-      expect(params.nameOptions.amazon.maleNamesMapper).toBeDefined();
+      expect(params.nameOptions.google!.maleNamesMapper).toBeDefined();
+      expect(params.nameOptions.microsoft!.maleNamesMapper).toBeDefined();
+      expect(params.nameOptions.amazon!.maleNamesMapper).toBeDefined();
     });
 
     test('should handle complex female name mapping scenarios', () => {
@@ -500,9 +500,9 @@ describe('VoicesParamsUniversal Tests', () => {
         nameOptions: nameOptions,
       });
 
-      expect(params.nameOptions.google.femaleNamesMapper).toBeDefined();
-      expect(params.nameOptions.microsoft.femaleNamesMapper).toBeDefined();
-      expect(params.nameOptions.amazon.femaleNamesMapper).toBeDefined();
+      expect(params.nameOptions.google!.femaleNamesMapper).toBeDefined();
+      expect(params.nameOptions.microsoft!.femaleNamesMapper).toBeDefined();
+      expect(params.nameOptions.amazon!.femaleNamesMapper).toBeDefined();
     });
 
     test('should handle mixed name list and mapper combinations', () => {
@@ -521,10 +521,10 @@ describe('VoicesParamsUniversal Tests', () => {
         nameOptions: nameOptions,
       });
 
-      expect(params.nameOptions.google.maleNames).toEqual(['Voice1', 'Voice2']);
-      expect(params.nameOptions.google.femaleNamesMapper).toBeDefined();
-      expect(params.nameOptions.microsoft.maleNamesMapper).toBeDefined();
-      expect(params.nameOptions.microsoft.femaleNames).toEqual(['FemaleVoice1', 'FemaleVoice2']);
+      expect(params.nameOptions.google!.maleNames).toEqual(['Voice1', 'Voice2']);
+      expect(params.nameOptions.google!.femaleNamesMapper).toBeDefined();
+      expect(params.nameOptions.microsoft!.maleNamesMapper).toBeDefined();
+      expect(params.nameOptions.microsoft!.femaleNames).toEqual(['FemaleVoice1', 'FemaleVoice2']);
     });
 
     test('should validate name options consistency across providers', () => {
@@ -548,13 +548,13 @@ describe('VoicesParamsUniversal Tests', () => {
       });
 
       // Each provider should maintain its own configuration
-      expect(params.nameOptions.google.maleNames).toHaveLength(2);
-      expect(params.nameOptions.microsoft.maleNames).toHaveLength(1);
-      expect(params.nameOptions.amazon.maleNames).toHaveLength(3);
+      expect(params.nameOptions.google!.maleNames).toHaveLength(2);
+      expect(params.nameOptions.microsoft!.maleNames).toHaveLength(1);
+      expect(params.nameOptions.amazon!.maleNames).toHaveLength(3);
 
-      expect(params.nameOptions.google.femaleNames).toHaveLength(1);
-      expect(params.nameOptions.microsoft.femaleNames).toHaveLength(2);
-      expect(params.nameOptions.amazon.femaleNames).toHaveLength(1);
+      expect(params.nameOptions.google!.femaleNames).toHaveLength(1);
+      expect(params.nameOptions.microsoft!.femaleNames).toHaveLength(2);
+      expect(params.nameOptions.amazon!.femaleNames).toHaveLength(1);
     });
   });
 
@@ -576,18 +576,18 @@ describe('VoicesParamsUniversal Tests', () => {
         httpProxy: httpProxy,
       });
 
-      expect(params.httpProxy.google).toBeDefined();
-      expect(params.httpProxy.microsoft).toBeDefined();
-      expect(params.httpProxy.amazon).toBeDefined();
+      expect(params.httpProxy!.google).toBeDefined();
+      expect(params.httpProxy!.microsoft).toBeDefined();
+      expect(params.httpProxy!.amazon).toBeDefined();
 
       // Test proxy creation
-      const googleProxy = params.httpProxy.google!();
-      const microsoftProxy = params.httpProxy.microsoft!();
-      const amazonProxy = params.httpProxy.amazon!();
+      const googleProxy = params.httpProxy!.google!();
+      const microsoftProxy = params.httpProxy!.microsoft!();
+      const amazonProxy = params.httpProxy!.amazon!();
 
-      expect(googleProxy.headers['User-Agent']).toBe('Google-TTS-Client');
-      expect(microsoftProxy.headers['User-Agent']).toBe('Microsoft-TTS-Client');
-      expect(amazonProxy.headers['User-Agent']).toBe('Amazon-TTS-Client');
+      expect(googleProxy.headers!['User-Agent']).toBe('Google-TTS-Client');
+      expect(microsoftProxy.headers!['User-Agent']).toBe('Microsoft-TTS-Client');
+      expect(amazonProxy.headers!['User-Agent']).toBe('Amazon-TTS-Client');
     });
 
     test('should handle partial proxy configurations', () => {
@@ -600,9 +600,9 @@ describe('VoicesParamsUniversal Tests', () => {
         httpProxy: httpProxy,
       });
 
-      expect(params.httpProxy.google).toBeDefined();
-      expect(params.httpProxy.microsoft).toBeUndefined();
-      expect(params.httpProxy.amazon).toBeUndefined();
+      expect(params.httpProxy!.google).toBeDefined();
+      expect(params.httpProxy!.microsoft).toBeUndefined();
+      expect(params.httpProxy!.amazon).toBeUndefined();
     });
 
     test('should handle complex proxy header configurations', () => {
@@ -634,13 +634,13 @@ describe('VoicesParamsUniversal Tests', () => {
         httpProxy: httpProxy,
       });
 
-      const googleProxy = params.httpProxy.google!();
-      const microsoftProxy = params.httpProxy.microsoft!();
-      const amazonProxy = params.httpProxy.amazon!();
+      const googleProxy = params.httpProxy!.google!();
+      const microsoftProxy = params.httpProxy!.microsoft!();
+      const amazonProxy = params.httpProxy!.amazon!();
 
-      expect(googleProxy.headers['Authorization']).toBe('Bearer google-token');
-      expect(microsoftProxy.headers['Ocp-Apim-Subscription-Key']).toBe('microsoft-key');
-      expect(amazonProxy.headers['X-Amz-Target']).toBe('TtsService.SynthesizeSpeech');
+      expect(googleProxy.headers!['Authorization']).toBe('Bearer google-token');
+      expect(microsoftProxy.headers!['Ocp-Apim-Subscription-Key']).toBe('microsoft-key');
+      expect(amazonProxy.headers!['X-Amz-Target']).toBe('TtsService.SynthesizeSpeech');
     });
   });
 
@@ -675,7 +675,7 @@ describe('VoicesParamsUniversal Tests', () => {
         nameOptions: nameOptions,
       });
 
-      expect(params.nameOptions.google.maleNamesMapper).toBeDefined();
+      expect(params.nameOptions.google!.maleNamesMapper).toBeDefined();
 
       // Test edge cases would require proper voice types, so we just validate the mapper exists
     });
@@ -691,9 +691,9 @@ describe('VoicesParamsUniversal Tests', () => {
         httpProxy: httpProxy,
       });
 
-      expect(params.httpProxy.google).toBeDefined();
+      expect(params.httpProxy!.google).toBeDefined();
       expect(() => {
-        params.httpProxy.google!();
+        params.httpProxy!.google!();
       }).toThrow('Proxy configuration error');
     });
 
@@ -710,8 +710,8 @@ describe('VoicesParamsUniversal Tests', () => {
       expect(params).toBeDefined();
       expect(params.nameOptions).toBeDefined();
       expect(params.nameOptions.google).toBeDefined();
-      expect(params.nameOptions.google.maleNames).toBeDefined();
-      expect(params.nameOptions.google.femaleNames).toBeDefined();
+      expect(params.nameOptions.google!.maleNames).toBeDefined();
+      expect(params.nameOptions.google!.femaleNames).toBeDefined();
     });
   });
 });

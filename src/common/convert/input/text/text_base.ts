@@ -383,7 +383,11 @@ export abstract class TextBase<V, O extends TextOptions> {
       });
     } else {
       // Process single text input with splitting
-      const sanitizedText = TextSanitizer.sanitize(this.text);
+      const text = this.text;
+      if (!text) {
+        throw new Error('Either input or textChunks must be provided.');
+      }
+      const sanitizedText = TextSanitizer.sanitize(text);
       const minimizedText = TextMinimizer.minimize(sanitizedText);
       // Split text intelligently based on configured limits and natural boundaries
       return TextSplitter.split(

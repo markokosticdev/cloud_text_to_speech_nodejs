@@ -3,7 +3,7 @@ import { VoicesNameOptionsAmazon } from './voices_name_options.js';
 
 export class VoicesParamsAmazon {
   nameOptions: VoicesNameOptionsAmazon;
-  httpProxy: HttpProxyMapperBase;
+  httpProxy?: HttpProxyMapperBase;
 
   constructor({
     nameOptions,

@@ -482,7 +482,7 @@ export class ConfigurationManager {
       
       return config;
     } catch (error) {
-      throw new Error(`Failed to load configuration from ${filePath}: ${error.message}`);
+      throw new Error(`Failed to load configuration from ${filePath}: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
 

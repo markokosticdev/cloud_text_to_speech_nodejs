@@ -7,7 +7,7 @@ export class SsmlAmazon extends SsmlBase<
   ConvertSsmlOptionsAmazon
 > {
   protected get allowedElements(): { [p: string]: string[] } {
-    return this.options.allowedElements;
+    return this.options.allowedElements ?? {};
   }
 
   protected ssmlRootTemplate(ssml: string): string {

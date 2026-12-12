@@ -7,7 +7,7 @@ export class SsmlGoogle extends SsmlBase<
   ConvertSsmlOptionsGoogle
 > {
   protected get allowedElements(): { [p: string]: string[] } {
-    return this.options.allowedElements;
+    return this.options.allowedElements ?? {};
   }
 
   protected ssmlRootTemplate(ssml: string): string {

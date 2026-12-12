@@ -72,6 +72,17 @@ import pkg from 'country-codes-list';
 
 const { customList } = pkg;
 
+function codeLabel(key: string, label: string, code: string | undefined): string {
+  if (!code) {
+    return '';
+  }
+  const table = customList(
+    key as Parameters<typeof customList>[0],
+    label,
+  ) as unknown as Record<string, string>;
+  return table[code] ?? '';
+}
+
 /**
  * Extended locale implementation with deprecated subtag mapping and comprehensive display name resolution.
  * Provides automatic migration of deprecated language and region codes, native/English display names,
@@ -279,7 +290,6 @@ export class Locale {
     if (!languageCode) throw new Error('languageCode cannot be empty');
     this._languageCode = languageCode;
     this._countryCode = countryCode;
-    this.scriptCode = null;
   }
 
   /** Private storage for the original language code before migration */
@@ -387,13 +397,11 @@ export class Locale {
    * ```
    */
   get defaultDisplayLanguage(): string {
-    const languages = customList(
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-expect-error
+    return codeLabel(
       'officialLanguageCode',
       '{officialLanguageNameEn}',
+      this._languageCode,
     );
-    return languages[this._languageCode];
   }
 
   /**
@@ -434,13 +442,11 @@ export class Locale {
    * ```
    */
   get nativeDisplayLanguage(): string {
-    const languages = customList(
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-expect-error
+    return codeLabel(
       'officialLanguageCode',
       '{officialLanguageNameLocal}',
+      this._languageCode,
     );
-    return languages[this._languageCode];
   }
 
   /**
@@ -468,10 +474,7 @@ export class Locale {
    * ```
    */
   get defaultDisplayCountry(): string {
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-expect-error
-    const countries = customList('countryCode', '{countryNameEn}');
-    return countries[this._countryCode];
+    return codeLabel('countryCode', '{countryNameEn}', this._countryCode);
   }
 
   /**
@@ -499,10 +502,7 @@ export class Locale {
    * ```
    */
   get nativeDisplayCountry(): string {
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-expect-error
-    const countries = customList('countryCode', '{countryNameLocal}');
-    return countries[this._countryCode];
+    return codeLabel('countryCode', '{countryNameLocal}', this._countryCode);
   }
 
   /**
@@ -512,10 +512,7 @@ export class Locale {
    * @returns English script name, or undefined if not found
    */
   get defaultDisplayScript(): string {
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-expect-error
-    const scripts = customList('countryCode', '{countryNameLocal}');
-    return scripts[this.scriptCode];
+    return codeLabel('countryCode', '{countryNameLocal}', this.scriptCode);
   }
 
   /**
@@ -525,10 +522,7 @@ export class Locale {
    * @returns Native script name, or undefined if not found
    */
   get nativeDisplayScript(): string {
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-expect-error
-    const scripts = customList('countryCode', '{countryNameLocal}');
-    return scripts[this.scriptCode];
+    return codeLabel('countryCode', '{countryNameLocal}', this.scriptCode);
   }
 
   /**
