@@ -211,7 +211,7 @@ export const AMAZON_SSML_SCHEMA: SsmlSchema = {
  * Legacy accessor for the complete set of allowed SSML elements
  * supported by Amazon Polly Text-to-Speech service.
  * 
- * @deprecated Use AMAZON_SSML_SCHEMA.allowedElements directly
+ * @deprecated since 3.0.0. Use AMAZON_SSML_SCHEMA.allowedElements directly
  * @returns Object mapping element names to their allowed attributes
  * 
  * @example Legacy compatibility

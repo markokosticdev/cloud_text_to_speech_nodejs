@@ -14,7 +14,7 @@
  * @since 3.0.0
  * @see {@link https://github.com/markokosticdev/cloud_text_to_speech_nodejs | GitHub Repository}
  * @see {@link https://cloud.google.com/text-to-speech/docs/ssml | Google TTS SSML Guide}
- * @see {@link GOOGLE_SSML_ALLOWED_ELEMENTS} for Google SSML schema
+ * @see {@link GOOGLE_SSML_SCHEMA} for Google SSML schema
  * 
  * @example Basic SSML Options
  * ```typescript
@@ -101,7 +101,7 @@ import {
   SSML_SPLIT_LIMIT,
 } from './convert_params_defaults.js';
 import { SsmlOptions, SsmlValidationOptions } from '../../common/convert/input/ssml/ssml_options.js';
-import { GOOGLE_SSML_ALLOWED_ELEMENTS } from './input/ssml/ssml_schema.js';
+import { GOOGLE_SSML_SCHEMA } from './input/ssml/ssml_schema.js';
 
 /**
  * SSML processing configuration for Google Cloud Text-to-Speech
@@ -173,7 +173,7 @@ export class ConvertSsmlOptionsGoogle extends SsmlOptions {
 
     super(
       {
-        allowedElements: GOOGLE_SSML_ALLOWED_ELEMENTS,
+        allowedElements: GOOGLE_SSML_SCHEMA.allowedElements,
         splitLimit: SSML_SPLIT_LIMIT,
         validation: defaultValidation,
         preserveElements: true,

@@ -36,6 +36,7 @@ export default [
       'no-useless-catch': 'off',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-deprecated': 'error',
     },
   },
   {
@@ -71,6 +72,7 @@ export default [
       'no-useless-catch': 'off',
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-deprecated': 'error',
     },
   },
   {

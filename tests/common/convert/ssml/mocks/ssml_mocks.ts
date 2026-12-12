@@ -3,9 +3,9 @@ import { SsmlMinimizer } from '../../../../../src/common/convert/input/ssml/ssml
 import { ConvertSsmlOptionsGoogle } from '../../../../../src/google/convert/convert_ssml_options.js';
 import { ConvertSsmlOptionsMicrosoft } from '../../../../../src/microsoft/convert/convert_ssml_options.js';
 import { ConvertSsmlOptionsAmazon } from '../../../../../src/amazon/convert/convert_ssml_options.js';
-import { GOOGLE_SSML_ALLOWED_ELEMENTS } from '../../../../../src/google/convert/input/ssml/ssml_schema.js';
-import { MICROSOFT_SSML_ALLOWED_ELEMENTS } from '../../../../../src/microsoft/convert/input/ssml/ssml_schema.js';
-import { AMAZON_SSML_ALLOWED_ELEMENTS } from '../../../../../src/amazon/convert/input/ssml/ssml_schema.js';
+import { GOOGLE_SSML_SCHEMA } from '../../../../../src/google/convert/input/ssml/ssml_schema.js';
+import { MICROSOFT_SSML_SCHEMA } from '../../../../../src/microsoft/convert/input/ssml/ssml_schema.js';
+import { AMAZON_SSML_SCHEMA } from '../../../../../src/amazon/convert/input/ssml/ssml_schema.js';
 
 /**
  * Mock root template mapper for testing SSML processing
@@ -41,7 +41,7 @@ export const createMockGoogleSsmlOptions = (overrides?: {
 }): ConvertSsmlOptionsGoogle => {
   return new ConvertSsmlOptionsGoogle({
     splitLimit: overrides?.splitLimit ?? 300,
-    allowedElements: overrides?.allowedElements ?? GOOGLE_SSML_ALLOWED_ELEMENTS,
+    allowedElements: overrides?.allowedElements ?? GOOGLE_SSML_SCHEMA.allowedElements,
   });
 };
 
@@ -54,7 +54,7 @@ export const createMockMicrosoftSsmlOptions = (overrides?: {
 }): ConvertSsmlOptionsMicrosoft => {
   return new ConvertSsmlOptionsMicrosoft({
     splitLimit: overrides?.splitLimit ?? 250,
-    allowedElements: overrides?.allowedElements ?? MICROSOFT_SSML_ALLOWED_ELEMENTS,
+    allowedElements: overrides?.allowedElements ?? MICROSOFT_SSML_SCHEMA.allowedElements,
   });
 };
 
@@ -67,7 +67,7 @@ export const createMockAmazonSsmlOptions = (overrides?: {
 }): ConvertSsmlOptionsAmazon => {
   return new ConvertSsmlOptionsAmazon({
     splitLimit: overrides?.splitLimit ?? 200,
-    allowedElements: overrides?.allowedElements ?? AMAZON_SSML_ALLOWED_ELEMENTS,
+    allowedElements: overrides?.allowedElements ?? AMAZON_SSML_SCHEMA.allowedElements,
   });
 };
 

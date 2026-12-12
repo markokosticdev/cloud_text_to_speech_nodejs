@@ -235,7 +235,7 @@ export const MICROSOFT_SSML_SCHEMA: SsmlSchema = {
  * Legacy accessor for the complete set of allowed SSML elements
  * supported by Microsoft Azure Cognitive Services Text-to-Speech.
  * 
- * @deprecated Use MICROSOFT_SSML_SCHEMA.allowedElements directly
+ * @deprecated since 3.0.0. Use MICROSOFT_SSML_SCHEMA.allowedElements directly
  * @returns Object mapping element names to their allowed attributes
  * 
  * @example Legacy compatibility

@@ -2,7 +2,7 @@ import {
   SSML_SPLIT_LIMIT,
 } from './convert_params_defaults.js';
 import { SsmlOptions, SsmlValidationOptions } from '../../common/convert/input/ssml/ssml_options.js';
-import { MICROSOFT_SSML_ALLOWED_ELEMENTS } from './input/ssml/ssml_schema.js';
+import { MICROSOFT_SSML_SCHEMA } from './input/ssml/ssml_schema.js';
 
 export class ConvertSsmlOptionsMicrosoft extends SsmlOptions {
   constructor({
@@ -27,7 +27,7 @@ export class ConvertSsmlOptionsMicrosoft extends SsmlOptions {
 
     super(
       {
-        allowedElements: MICROSOFT_SSML_ALLOWED_ELEMENTS,
+        allowedElements: MICROSOFT_SSML_SCHEMA.allowedElements,
         splitLimit: SSML_SPLIT_LIMIT,
         validation: defaultValidation,
         preserveElements: true,
