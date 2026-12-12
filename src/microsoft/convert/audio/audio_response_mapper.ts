@@ -1,6 +1,7 @@
 import { BaseResponseMapper } from '../../../common/http/base_response_mapper.js';
 import { AxiosResponse } from 'axios';
 import { HttpResponseBase } from '../../../common/http/http_response_base.js';
+import { toAudioBytes } from '../../../common/convert/audio/audio_bytes.js';
 import {
   AudioFailedBadGatewayMicrosoft,
   AudioFailedBadRequestMicrosoft,
@@ -15,7 +16,7 @@ export class AudioResponseMapperMicrosoft implements BaseResponseMapper {
   map(response: AxiosResponse): HttpResponseBase {
     switch (response.status) {
       case 200:
-        return new AudioSuccessMicrosoft(response.data);
+        return new AudioSuccessMicrosoft(toAudioBytes(response.data));
       case 400:
         return new AudioFailedBadRequestMicrosoft(response.statusText);
       case 401:

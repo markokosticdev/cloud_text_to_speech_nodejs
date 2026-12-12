@@ -4,7 +4,6 @@ import axios, { AxiosInstance } from 'axios';
 import { AudioResponseMapperMicrosoft } from './audio_response_mapper.js';
 import { SsmlMicrosoft } from '../input/ssml/ssml.js';
 import { EndpointsMicrosoft } from '../../common/constants.js';
-import { VoicesClientMicrosoft } from '../../voices/voices_client.js';
 import { AudioClientMicrosoft } from './audio_client.js';
 import { HttpResponseBase } from '../../../common/http/http_response_base.js';
 import { AudioTypeHeaderMicrosoft } from './audio_type_header.js';
@@ -19,7 +18,7 @@ export class AudioHandlerMicrosoft {
     authHeader: AuthenticationHeaderMicrosoft,
   ): Promise<AudioSuccessMicrosoft> {
     const client: AxiosInstance = axios.create();
-    const audioClient: VoicesClientMicrosoft = new AudioClientMicrosoft(
+    const audioClient: AudioClientMicrosoft = new AudioClientMicrosoft(
       client,
       authHeader,
       new AudioTypeHeaderMicrosoft(params.audioOptions.audioFormat),
@@ -42,7 +41,7 @@ export class AudioHandlerMicrosoft {
 
   private async processFromSsml(
     params: ConvertParamsMicrosoft,
-    audioClient: VoicesClientMicrosoft,
+    audioClient: AudioClientMicrosoft,
     mapper: AudioResponseMapperMicrosoft,
   ): Promise<AudioSuccessMicrosoft[]> {
     const ssml = new SsmlMicrosoft({
@@ -86,7 +85,7 @@ export class AudioHandlerMicrosoft {
   private async processItemFromSsml(
     params: ConvertParamsMicrosoft,
     ssml: string,
-    audioClient: VoicesClientMicrosoft,
+    audioClient: AudioClientMicrosoft,
     mapper: AudioResponseMapperMicrosoft,
   ): Promise<AudioSuccessMicrosoft> {
     try {
@@ -115,7 +114,7 @@ export class AudioHandlerMicrosoft {
 
   private async processFromText(
     params: ConvertParamsMicrosoft,
-    audioClient: VoicesClientMicrosoft,
+    audioClient: AudioClientMicrosoft,
     mapper: AudioResponseMapperMicrosoft,
   ): Promise<AudioSuccessMicrosoft[]> {
     const text = new TextMicrosoft({
@@ -159,7 +158,7 @@ export class AudioHandlerMicrosoft {
   private async processItemFromText(
     params: ConvertParamsMicrosoft,
     text: string,
-    audioClient: VoicesClientMicrosoft,
+    audioClient: AudioClientMicrosoft,
     mapper: AudioResponseMapperMicrosoft,
   ): Promise<AudioSuccessMicrosoft> {
     try {

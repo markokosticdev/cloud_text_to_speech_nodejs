@@ -222,9 +222,7 @@ export class AudioResponseMapperGoogle implements BaseResponseMapper {
   map(response: AxiosResponse): HttpResponseBase {
     switch (response.status) {
       case 200:
-        const audioContent: string = response.data.audioContent;
-        const bodyBytes: Uint8Array = Buffer.from(audioContent, 'base64');
-        return new AudioSuccessGoogle(bodyBytes);
+        return new AudioSuccessGoogle(decodeGoogleAudio(response.data));
       case 400:
         return new AudioFailedBadRequestGoogle(response.statusText);
       case 401:
@@ -242,4 +240,28 @@ export class AudioResponseMapperGoogle implements BaseResponseMapper {
         );
     }
   }
+}
+
+function decodeGoogleAudio(data: unknown): Uint8Array {
+  const payload = parseGooglePayload(data);
+  const audioContent = payload.audioContent;
+  if (typeof audioContent !== 'string' || audioContent.length === 0) {
+    throw new Error('Google TTS response did not include audioContent');
+  }
+  return new Uint8Array(Buffer.from(audioContent, 'base64'));
+}
+
+function parseGooglePayload(data: unknown): { audioContent?: unknown } {
+  if (typeof data === 'string') {
+    return JSON.parse(data) as { audioContent?: unknown };
+  }
+  if (data instanceof ArrayBuffer || data instanceof Uint8Array) {
+    return JSON.parse(Buffer.from(data).toString('utf8')) as {
+      audioContent?: unknown;
+    };
+  }
+  if (data && typeof data === 'object') {
+    return data as { audioContent?: unknown };
+  }
+  throw new Error('Google TTS response was not JSON');
 }

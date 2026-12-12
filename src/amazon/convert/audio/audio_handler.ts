@@ -3,7 +3,6 @@ import axios, { AxiosInstance } from 'axios';
 import { AudioResponseMapperAmazon } from './audio_response_mapper.js';
 import { SsmlAmazon } from '../input/ssml/ssml.js';
 import { EndpointsAmazon } from '../../common/constants.js';
-import { VoicesClientAmazon } from '../../voices/voices_client.js';
 import { AudioClientAmazon } from './audio_client.js';
 import { HttpResponseBase } from '../../../common/http/http_response_base.js';
 import { ConvertParamsAmazon } from '../convert_params.js';
@@ -14,7 +13,7 @@ import { TextAmazon } from '../input/text/text.js';
 export class AudioHandlerAmazon {
   async getAudio(params: ConvertParamsAmazon): Promise<AudioSuccessAmazon> {
     const client: AxiosInstance = axios.create();
-    const audioClient: VoicesClientAmazon = new AudioClientAmazon(client);
+    const audioClient: AudioClientAmazon = new AudioClientAmazon(client);
     const mapper: AudioResponseMapperAmazon = new AudioResponseMapperAmazon();
 
     let audioSuccesses: AudioSuccessAmazon[];
@@ -32,7 +31,7 @@ export class AudioHandlerAmazon {
 
   private async processFromSsml(
     params: ConvertParamsAmazon,
-    audioClient: VoicesClientAmazon,
+    audioClient: AudioClientAmazon,
     mapper: AudioResponseMapperAmazon,
   ): Promise<AudioSuccessAmazon[]> {
     const ssml = new SsmlAmazon({
@@ -76,7 +75,7 @@ export class AudioHandlerAmazon {
   private async processItemFromSsml(
     params: ConvertParamsAmazon,
     ssml: string,
-    audioClient: VoicesClientAmazon,
+    audioClient: AudioClientAmazon,
     mapper: AudioResponseMapperAmazon,
   ): Promise<AudioSuccessAmazon> {
     try {
@@ -115,7 +114,7 @@ export class AudioHandlerAmazon {
 
   private async processFromText(
     params: ConvertParamsAmazon,
-    audioClient: VoicesClientAmazon,
+    audioClient: AudioClientAmazon,
     mapper: AudioResponseMapperAmazon,
   ): Promise<AudioSuccessAmazon[]> {
     const text = new TextAmazon({
@@ -159,7 +158,7 @@ export class AudioHandlerAmazon {
   private async processItemFromText(
     params: ConvertParamsAmazon,
     text: string,
-    audioClient: VoicesClientAmazon,
+    audioClient: AudioClientAmazon,
     mapper: AudioResponseMapperAmazon,
   ): Promise<AudioSuccessAmazon> {
     try {

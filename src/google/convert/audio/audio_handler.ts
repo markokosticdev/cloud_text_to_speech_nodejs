@@ -129,8 +129,8 @@ import axios, { AxiosInstance } from 'axios';
 import { AudioResponseMapperGoogle } from './audio_response_mapper.js';
 import { SsmlGoogle } from '../input/ssml/ssml.js';
 import { EndpointsGoogle } from '../../common/constants.js';
-import { VoicesClientGoogle } from '../../voices/voices_client.js';
 import { AudioClientGoogle } from './audio_client.js';
+import { languageCodeFromVoiceName } from '../../../common/locale/voice_language.js';
 import { HttpResponseBase } from '../../../common/http/http_response_base.js';
 import { ConvertParamsGoogle } from '../convert_params.js';
 import { AudioHandler, ProcessingOptions } from '../../../common/convert/audio/audio_handler.js';
@@ -243,7 +243,7 @@ export class AudioHandlerGoogle {
     // Create enhanced HTTP client with interceptors
     const client: AxiosInstance = this.createEnhancedClient(params);
     
-    const audioClient: VoicesClientGoogle = new AudioClientGoogle(
+    const audioClient: AudioClientGoogle = new AudioClientGoogle(
       client,
       authHeader,
     );
@@ -287,7 +287,7 @@ export class AudioHandlerGoogle {
 
   private async processFromSsml(
     params: ConvertParamsGoogle,
-    audioClient: VoicesClientGoogle,
+    audioClient: AudioClientGoogle,
     mapper: AudioResponseMapperGoogle,
   ): Promise<AudioSuccessGoogle[]> {
     const ssml = new SsmlGoogle({
@@ -335,15 +335,13 @@ export class AudioHandlerGoogle {
   private async processItemFromSsml(
     params: ConvertParamsGoogle,
     ssml: string,
-    audioClient: VoicesClientGoogle,
+    audioClient: AudioClientGoogle,
     mapper: AudioResponseMapperGoogle,
   ): Promise<AudioSuccessGoogle> {
     try {
       const body = {
         input: { ssml: ssml },
-        voice: {
-          name: params.voice?.code ?? params.voiceId,
-        },
+        voice: this.synthesisVoice(params),
         audioConfig: { audioEncoding: params.audioOptions.audioFormat },
       };
 
@@ -357,7 +355,6 @@ export class AudioHandlerGoogle {
         ...(httpProxy?.params && { params: httpProxy.params }),
         data: bodyJson,
         method: 'POST',
-        responseType: 'arraybuffer',
       });
 
       const audioResponse: HttpResponseBase = mapper.map(response);
@@ -374,7 +371,7 @@ export class AudioHandlerGoogle {
 
   private async processFromText(
     params: ConvertParamsGoogle,
-    audioClient: VoicesClientGoogle,
+    audioClient: AudioClientGoogle,
     mapper: AudioResponseMapperGoogle,
   ): Promise<AudioSuccessGoogle[]> {
     const text = new TextGoogle({
@@ -422,15 +419,13 @@ export class AudioHandlerGoogle {
   private async processItemFromText(
     params: ConvertParamsGoogle,
     text: string,
-    audioClient: VoicesClientGoogle,
+    audioClient: AudioClientGoogle,
     mapper: AudioResponseMapperGoogle,
   ): Promise<AudioSuccessGoogle> {
     try {
       const body = {
         input: { text: text },
-        voice: {
-          name: params.voice?.code ?? params.voiceId,
-        },
+        voice: this.synthesisVoice(params),
         audioConfig: { audioEncoding: params.audioOptions.audioFormat },
       };
 
@@ -444,7 +439,6 @@ export class AudioHandlerGoogle {
         ...(httpProxy?.params && { params: httpProxy.params }),
         data: bodyJson,
         method: 'POST',
-        responseType: 'arraybuffer',
       });
 
       const audioResponse: HttpResponseBase = mapper.map(response);
@@ -457,5 +451,19 @@ export class AudioHandlerGoogle {
     } catch (e) {
       throw e;
     }
+  }
+
+  private synthesisVoice(params: ConvertParamsGoogle): {
+    languageCode: string;
+    name: string;
+  } {
+    const name = params.voice?.code ?? params.voiceId;
+    if (!name) {
+      throw new Error('Either voice or voiceId must be provided.');
+    }
+
+    const languageCode =
+      params.voice?.locale?.code ?? languageCodeFromVoiceName(name);
+    return { languageCode, name };
   }
 }
