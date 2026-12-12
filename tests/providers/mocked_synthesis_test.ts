@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import axios, { AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import { AudioHandlerGoogle } from '../../src/google/convert/audio/audio_handler.js';
 import { AudioResponseMapperGoogle } from '../../src/google/convert/audio/audio_response_mapper.js';
@@ -11,7 +12,21 @@ import { ConvertParamsMicrosoft } from '../../src/microsoft/convert/convert_para
 import { ConvertProcessOptionsMicrosoft } from '../../src/microsoft/convert/convert_process_options.js';
 import { SubscriptionKeyAuthenticationHeaderMicrosoft } from '../../src/microsoft/auth/authentication_types.js';
 import { ConfigMicrosoft } from '../../src/microsoft/common/config.js';
-import { AudioSuccessGoogle } from '../../src/google/convert/audio/audio_responses.js';
+import {
+  AudioFailedBadRequestGoogle,
+  AudioFailedTooManyRequestGoogle,
+  AudioFailedUnauthorizedGoogle,
+  AudioFailedUnknownErrorGoogle,
+  AudioSuccessGoogle,
+} from '../../src/google/convert/audio/audio_responses.js';
+import { AudioHandlerAmazon } from '../../src/amazon/convert/audio/audio_handler.js';
+import { ConvertParamsAmazon } from '../../src/amazon/convert/convert_params.js';
+import { ConvertProcessOptionsAmazon } from '../../src/amazon/convert/convert_process_options.js';
+import { ConfigAmazon } from '../../src/amazon/common/config.js';
+import { AudioResponseMapperAmazon } from '../../src/amazon/convert/audio/audio_response_mapper.js';
+import { AudioFailedUnauthorizedAmazon } from '../../src/amazon/convert/audio/audio_responses.js';
+import { AudioResponseMapperMicrosoft } from '../../src/microsoft/convert/audio/audio_response_mapper.js';
+import { AudioFailedUnauthorizedMicrosoft } from '../../src/microsoft/convert/audio/audio_responses.js';
 
 function jsonBody(config: InternalAxiosRequestConfig): string {
   return typeof config.data === 'string' ? config.data : JSON.stringify(config.data);
@@ -188,6 +203,234 @@ describe('Mocked provider synthesis', () => {
     expect(captured[0].headers.get('Ocp-Apim-Subscription-Key')).toBe(
       'test-microsoft-key',
     );
+    expect(captured[0].headers.get('X-Microsoft-OutputFormat')).toBe(
+      'audio-16khz-32kbitrate-mono-mp3',
+    );
     expect(Array.from(result.audio)).toEqual([3, 4, 7, 8]);
+  });
+
+  test('Google SSML is wrapped and sent as input.ssml', async () => {
+    const captured: InternalAxiosRequestConfig[] = [];
+    const originalCreate = axios.create.bind(axios);
+    jest.spyOn(axios, 'create').mockImplementation((config) =>
+      originalCreate({
+        ...config,
+        adapter: (requestConfig: InternalAxiosRequestConfig) => {
+          captured.push(requestConfig);
+          const response: AxiosResponse = {
+            data: { audioContent: Buffer.from([2]).toString('base64') },
+            status: 200,
+            statusText: 'OK',
+            headers: {},
+            config: requestConfig,
+          };
+          return Promise.resolve(response);
+        },
+      }),
+    );
+
+    await new AudioHandlerGoogle().getAudio(
+      new ConvertParamsGoogle({
+        voiceId: 'en-US-Neural2-A',
+        ssml: '<speak>Hello</speak>',
+        processOptions: new ConvertProcessOptionsGoogle({
+          processAsync: false,
+        }),
+      }),
+      new ApiKeyAuthenticationHeaderGoogle('test-google-key'),
+    );
+
+    const body = JSON.parse(jsonBody(captured[0])) as {
+      input: { text?: string; ssml?: string };
+    };
+    expect(body.input.text).toBeUndefined();
+    expect(body.input.ssml).toContain('Hello');
+    expect(body.input.ssml).toContain('<prosody');
+    expect(String(captured[0].url)).toBe(
+      'https://texttospeech.googleapis.com/v1/text:synthesize',
+    );
+  });
+
+  test('Google reports a missing audio payload and maps error statuses', async () => {
+    const originalCreate = axios.create.bind(axios);
+    jest.spyOn(axios, 'create').mockImplementation((config) =>
+      originalCreate({
+        ...config,
+        adapter: (requestConfig: InternalAxiosRequestConfig) => {
+          const response: AxiosResponse = {
+            data: {},
+            status: 200,
+            statusText: 'OK',
+            headers: {},
+            config: requestConfig,
+          };
+          return Promise.resolve(response);
+        },
+      }),
+    );
+
+    await expect(
+      new AudioHandlerGoogle().getAudio(
+        new ConvertParamsGoogle({
+          voiceId: 'en-US-Neural2-A',
+          text: 'Hello',
+          processOptions: new ConvertProcessOptionsGoogle({
+            processAsync: false,
+            errorOptions: { throwOnFirstError: true },
+          }),
+        }),
+        new ApiKeyAuthenticationHeaderGoogle('test-google-key'),
+      ),
+    ).rejects.toThrow('did not include audioContent');
+
+    const mapper = new AudioResponseMapperGoogle();
+    const empty = {
+      data: {},
+      statusText: 'nope',
+      headers: {},
+      config: {} as InternalAxiosRequestConfig,
+    };
+    expect(mapper.map({ ...empty, status: 401 })).toBeInstanceOf(
+      AudioFailedUnauthorizedGoogle,
+    );
+    expect(mapper.map({ ...empty, status: 400 }).code).toBe(400);
+    expect(mapper.map({ ...empty, status: 400 })).toBeInstanceOf(
+      AudioFailedBadRequestGoogle,
+    );
+    expect(mapper.map({ ...empty, status: 429 })).toBeInstanceOf(
+      AudioFailedTooManyRequestGoogle,
+    );
+    expect(mapper.map({ ...empty, status: 418 }).code).toBe(418);
+    expect(mapper.map({ ...empty, status: 418 })).toBeInstanceOf(
+      AudioFailedUnknownErrorGoogle,
+    );
+  });
+
+  test('Microsoft SSML stays inside the speak document', async () => {
+    ConfigMicrosoft.init({
+      subscriptionKey: 'test-microsoft-key',
+      region: 'eastus',
+    });
+    const captured: InternalAxiosRequestConfig[] = [];
+    const originalCreate = axios.create.bind(axios);
+    jest.spyOn(axios, 'create').mockImplementation((config) =>
+      originalCreate({
+        ...config,
+        adapter: (requestConfig: InternalAxiosRequestConfig) => {
+          captured.push(requestConfig);
+          const response: AxiosResponse = {
+            data: Buffer.from([1]),
+            status: 200,
+            statusText: 'OK',
+            headers: {},
+            config: requestConfig,
+          };
+          return Promise.resolve(response);
+        },
+      }),
+    );
+
+    await new AudioHandlerMicrosoft().getAudio(
+      new ConvertParamsMicrosoft({
+        voiceId: 'en-GB-LibbyNeural',
+        ssml: '<speak><emphasis level="moderate">Hello</emphasis></speak>',
+        processOptions: new ConvertProcessOptionsMicrosoft({
+          processAsync: false,
+        }),
+      }),
+      new SubscriptionKeyAuthenticationHeaderMicrosoft('test-microsoft-key'),
+    );
+
+    const document = String(captured[0].data);
+    expect(document).toContain('name="en-GB-LibbyNeural"');
+    expect(document).toContain('xml:lang="en-GB"');
+    expect(document).toContain('Hello');
+    expect(document).toContain('<emphasis');
+  });
+
+  test('Amazon plain text stays text and SSML is wrapped', async () => {
+    ConfigAmazon.init({
+      keyId: 'AKIATESTKEY00000001',
+      accessKey: 'testSecretAccessKeyOne',
+      region: 'us-east-1',
+    });
+    const captured: InternalAxiosRequestConfig[] = [];
+    const originalCreate = axios.create.bind(axios);
+    jest.spyOn(axios, 'create').mockImplementation((config) =>
+      originalCreate({
+        ...config,
+        adapter: (requestConfig: InternalAxiosRequestConfig) => {
+          captured.push(requestConfig);
+          const response: AxiosResponse = {
+            data: new Uint8Array([4, 5]).buffer,
+            status: 200,
+            statusText: 'OK',
+            headers: {},
+            config: requestConfig,
+          };
+          return Promise.resolve(response);
+        },
+      }),
+    );
+
+    const spoken = await new AudioHandlerAmazon().getAudio(
+      new ConvertParamsAmazon({
+        voiceId: 'Joanna',
+        text: 'Hello',
+        processOptions: new ConvertProcessOptionsAmazon({
+          processAsync: false,
+        }),
+      }),
+    );
+    const textBody = JSON.parse(jsonBody(captured[0])) as {
+      Text: string;
+      TextType: string;
+      VoiceId: string;
+      OutputFormat: string;
+    };
+    expect(textBody).toEqual({
+      Text: 'Hello',
+      TextType: 'text',
+      VoiceId: 'Joanna',
+      OutputFormat: 'mp3',
+    });
+    expect(String(captured[0].url)).toBe(
+      'https://polly.us-east-1.amazonaws.com/v1/speech',
+    );
+    expect(Array.from(spoken.audio)).toEqual([4, 5]);
+
+    await new AudioHandlerAmazon().getAudio(
+      new ConvertParamsAmazon({
+        voiceId: 'Joanna',
+        ssml: '<speak>Hello</speak>',
+        processOptions: new ConvertProcessOptionsAmazon({
+          processAsync: false,
+        }),
+      }),
+    );
+    const ssmlBody = JSON.parse(jsonBody(captured[1])) as {
+      Text: string;
+      TextType: string;
+    };
+    expect(ssmlBody.TextType).toBe('ssml');
+    expect(ssmlBody.Text).toContain('<prosody');
+    expect(ssmlBody.Text).toContain('Hello');
+  });
+
+  test('Microsoft and Amazon map unauthorized audio responses', () => {
+    const response = {
+      data: new ArrayBuffer(0),
+      status: 401,
+      statusText: 'Unauthorized',
+      headers: {},
+      config: {} as InternalAxiosRequestConfig,
+    };
+    expect(new AudioResponseMapperMicrosoft().map(response)).toBeInstanceOf(
+      AudioFailedUnauthorizedMicrosoft,
+    );
+    expect(new AudioResponseMapperAmazon().map(response)).toBeInstanceOf(
+      AudioFailedUnauthorizedAmazon,
+    );
+    expect(new AudioResponseMapperAmazon().map(response).code).toBe(401);
   });
 });

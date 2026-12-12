@@ -545,6 +545,7 @@ export class CacheManager<T = unknown> {
     this.cleanupTimer = setInterval(() => {
       this.cleanup();
     }, this.cleanupInterval);
+    this.cleanupTimer.unref();
   }
 
   /**
