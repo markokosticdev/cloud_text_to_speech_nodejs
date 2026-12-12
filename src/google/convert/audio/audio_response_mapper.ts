@@ -255,7 +255,12 @@ function parseGooglePayload(data: unknown): { audioContent?: unknown } {
   if (typeof data === 'string') {
     return JSON.parse(data) as { audioContent?: unknown };
   }
-  if (data instanceof ArrayBuffer || data instanceof Uint8Array) {
+  if (data instanceof Uint8Array) {
+    return JSON.parse(Buffer.from(data).toString('utf8')) as {
+      audioContent?: unknown;
+    };
+  }
+  if (data instanceof ArrayBuffer) {
     return JSON.parse(Buffer.from(data).toString('utf8')) as {
       audioContent?: unknown;
     };

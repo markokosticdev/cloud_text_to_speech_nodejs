@@ -56,14 +56,14 @@
  * ```
  */
 
-import { 
-  SsmlValidationOptions, 
-  SsmlValidationResult, 
-  SsmlValidationError, 
-  SsmlValidationWarning 
+import type {
+  SsmlValidationOptions,
+  SsmlValidationResult,
+  SsmlValidationError,
+  SsmlValidationWarning
 } from './ssml_options.js';
 
-export {
+export type {
   SsmlValidationOptions,
   SsmlValidationResult,
   SsmlValidationError,
