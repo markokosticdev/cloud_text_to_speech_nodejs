@@ -32,6 +32,12 @@ export class AudioClientMicrosoft extends HttpClientBase {
     requestConfig.headers[this._audioTypeHeader.type] =
       this._audioTypeHeader.value;
     requestConfig.headers['Content-Type'] = 'application/ssml+xml';
+    if (
+      !requestConfig.headers['User-Agent'] &&
+      !requestConfig.headers['user-agent']
+    ) {
+      requestConfig.headers['User-Agent'] = 'cloud-text-to-speech';
+    }
 
     return await this.client.request(requestConfig);
   }

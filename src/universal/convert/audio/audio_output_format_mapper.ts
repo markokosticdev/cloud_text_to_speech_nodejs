@@ -110,9 +110,8 @@ export class AudioOutputFormatMapperUniversal extends ParamOptionsUniversal<
         return AudioOutputFormatAmazon.mp3;
       // case AudioOutputFormatUniversal.oggVorbis:
       //   return AudioOutputFormatAmazon.oggVorbis;
-      // case AudioOutputFormatUniversal.mulaw:
-      // case AudioOutputFormatUniversal.alaw:
-      //   return null;  // Amazon does not support mu-law and A-law
+      case AudioOutputFormatUniversal.mulaw:
+        return AudioOutputFormatAmazon.mulaw;
       default:
         throw new Error(`Format ${universalFormat} is not supported`);
     }

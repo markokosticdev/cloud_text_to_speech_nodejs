@@ -268,7 +268,7 @@ export const SSML_ALLOWED_ELEMENTS = {
 };
 
 /**
- * Maximum character limit for SSML content before splitting
+ * Maximum UTF-8 byte limit for SSML content before splitting
  * 
  * Google TTS has limits on SSML content size. This constant ensures
  * content is split appropriately to prevent API errors and maintain
@@ -289,7 +289,7 @@ export const SSML_ALLOWED_ELEMENTS = {
 export const SSML_SPLIT_LIMIT = 5000;
 
 /**
- * Maximum character limit for plain text before splitting
+ * Maximum UTF-8 byte limit for plain text before splitting
  * 
  * Ensures text content is within Google TTS processing limits
  * and provides optimal performance for text-to-speech conversion.

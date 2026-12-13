@@ -1,10 +1,10 @@
 export enum AudioOutputFormatMicrosoft {
   raw16Khz16BitMonoPcm = 'raw-16khz-16bit-mono-pcm',
-  riff16Khz16BitMonopcm = 'riff-16khz-16bit-monopcm',
+  riff16Khz16BitMonopcm = 'riff-16khz-16bit-mono-pcm',
   raw24Khz16BitMonoPcm = 'raw-24khz-16bit-mono-pcm',
-  riff24Khz16BitMonoPcm = 'riff-24khz-16bit-monopcm',
+  riff24Khz16BitMonoPcm = 'riff-24khz-16bit-mono-pcm',
   raw48Khz16BitMonoPcm = 'raw-48khz-16bit-mono-pcm',
-  riff48Khz16BitMonoPcm = 'riff-48khz-16bit-monopcm',
+  riff48Khz16BitMonoPcm = 'riff-48khz-16bit-mono-pcm',
   raw8Khz8BitMonoMulaw = 'raw-8khz-8bit-mono-mulaw',
   riff8Khz8BitMonoMulaw = 'riff-8khz-8bit-mono-mulaw',
   raw8Khz8BitMonoAlaw = 'raw-8khz-8bit-mono-alaw',

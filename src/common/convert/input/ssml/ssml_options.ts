@@ -556,8 +556,11 @@ export interface SsmlSplittingOptions {
  * ```
  */
 export class SsmlOptions {
-  /** Maximum character limit for split chunks */
+  /** Maximum character limit for split chunks, or UTF-8 bytes when countUtf8Bytes is set */
   splitLimit?: number;
+
+  /** When true, splitLimit counts UTF-8 bytes instead of characters */
+  countUtf8Bytes?: boolean;
   
   /** Whether to preserve SSML element structure during processing */
   preserveElements?: boolean;
@@ -639,6 +642,8 @@ export class SsmlOptions {
     overrideOptions?: Partial<SsmlOptions>
   ) {
     this.splitLimit = overrideOptions?.splitLimit ?? defaultOptions.splitLimit;
+    this.countUtf8Bytes =
+      overrideOptions?.countUtf8Bytes ?? defaultOptions.countUtf8Bytes;
     this.preserveElements = overrideOptions?.preserveElements ?? defaultOptions.preserveElements;
     this.allowedElements = overrideOptions?.allowedElements ?? defaultOptions.allowedElements;
     this.validation = { ...defaultOptions.validation, ...overrideOptions?.validation };

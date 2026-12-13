@@ -187,6 +187,12 @@ export class TextOptions {
   splitLimit: number;
 
   /**
+   * When true, splitLimit counts UTF-8 bytes instead of characters.
+   * Google Cloud Text-to-Speech limits each request to 5000 bytes.
+   */
+  countUtf8Bytes: boolean;
+
+  /**
    * Creates a new TextOptions instance with configurable split limits
    * 
    * Initializes text processing options using a two-tier configuration system.
@@ -247,10 +253,12 @@ export class TextOptions {
    * @since 3.0.0
    */
   constructor(
-    defaults: { splitLimit: number },
-    options: { splitLimit?: number },
+    defaults: { splitLimit: number; countUtf8Bytes?: boolean },
+    options: { splitLimit?: number; countUtf8Bytes?: boolean },
   ) {
     // Use user override if provided, otherwise fall back to default
     this.splitLimit = options.splitLimit ?? defaults.splitLimit;
+    this.countUtf8Bytes =
+      options.countUtf8Bytes ?? defaults.countUtf8Bytes ?? false;
   }
 }

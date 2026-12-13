@@ -51,6 +51,7 @@
 
 import { SsmlMinimizer } from './ssml_minimizer.js';
 import { SsmlOptions } from './ssml_options.js';
+import { measuredLength, windowEnd } from '../split_window.js';
 import { DOMParser, type Node, type Element } from '@xmldom/xmldom';
 
 export type SsmlRootTemplateMapper = (ssml: string) => string;
@@ -340,9 +341,13 @@ export class SsmlSplitter {
     rootTemplate: SsmlRootTemplateMapper,
     options: O,
   ): string[] {
+    const countUtf8Bytes = options.countUtf8Bytes === true;
     const rootTemplateMinimized = (ssml: string): string =>
       SsmlMinimizer.minimize(rootTemplate(ssml));
-    const rootTemplateLength = rootTemplateMinimized('').length;
+    const rootTemplateLength = measuredLength(
+      rootTemplateMinimized(''),
+      countUtf8Bytes,
+    );
     const splitLimit = options.splitLimit;
     if (splitLimit == null) {
       throw new Error('SSML split limit is required');
@@ -396,15 +401,13 @@ export class SsmlSplitter {
     };
 
     const getAncestorTagsLength = (ancestors: Element[]): number => {
-      const openTagsLength = ancestors
-        .map((element) => getOpenTag(element).length)
-        .reduce((sum, len) => sum + len, 0);
-      const closeTagsLength = ancestors
+      const openTags = ancestors.map((element) => getOpenTag(element)).join('');
+      const closeTags = ancestors
         .slice()
         .reverse()
-        .map((element) => getCloseTag(element).length)
-        .reduce((sum, len) => sum + len, 0);
-      return openTagsLength + closeTagsLength;
+        .map((element) => getCloseTag(element))
+        .join('');
+      return measuredLength(openTags + closeTags, countUtf8Bytes);
     };
 
     const processNode = (node: Node, ancestors: Element[]): void => {
@@ -445,10 +448,11 @@ export class SsmlSplitter {
         while (currentPosition < text.length) {
           const ancestorTagsLength = getAncestorTagsLength(ancestors);
           const availableLength = adjustedSplitLimit - ancestorTagsLength;
+          const remaining = availableLength - currentTextLength;
 
           let splitPosition: number;
 
-          if (availableLength <= 0) {
+          if (availableLength <= 0 || remaining <= 0) {
             // Ancestor tags alone exceed splitLimit
             // Split after 15 characters or at first blank space
             splitPosition = currentPosition + 15;
@@ -460,7 +464,12 @@ export class SsmlSplitter {
             }
           } else {
             // Split based on available length
-            splitPosition = currentPosition + availableLength - currentTextLength;
+            splitPosition = windowEnd(
+              text,
+              currentPosition,
+              remaining,
+              countUtf8Bytes,
+            );
             splitPosition = Math.min(splitPosition, text.length);
 
             // Try to split at nearest delimiter
@@ -478,9 +487,34 @@ export class SsmlSplitter {
             }
           }
 
+          if (splitPosition <= currentPosition) {
+            if (currentTextLength > 0) {
+              currentChunk += ancestors
+                .slice()
+                .reverse()
+                .map(getCloseTag)
+                .join('');
+              if (hasTextContent && currentChunk.trim()) {
+                chunks.push(rootTemplateMinimized(currentChunk));
+              }
+              currentChunk = ancestors.map(getOpenTag).join('');
+              currentTextLength = 0;
+              hasTextContent = false;
+              continue;
+            }
+            const code = text.codePointAt(currentPosition);
+            splitPosition =
+              code === undefined
+                ? Math.min(currentPosition + 1, text.length)
+                : Math.min(
+                    currentPosition + String.fromCodePoint(code).length,
+                    text.length,
+                  );
+          }
+
           const chunkText = text.slice(currentPosition, splitPosition);
           currentChunk += chunkText;
-          currentTextLength += chunkText.length;
+          currentTextLength += measuredLength(chunkText, countUtf8Bytes);
           currentPosition = splitPosition;
 
           if (/\S/.test(chunkText)) {

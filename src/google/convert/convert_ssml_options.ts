@@ -175,6 +175,7 @@ export class ConvertSsmlOptionsGoogle extends SsmlOptions {
       {
         allowedElements: GOOGLE_SSML_SCHEMA.allowedElements,
         splitLimit: SSML_SPLIT_LIMIT,
+        countUtf8Bytes: true,
         validation: defaultValidation,
         preserveElements: true,
       },

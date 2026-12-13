@@ -212,6 +212,7 @@ export class ConvertTextOptionsGoogle extends TextOptions {
     super(
       {
         splitLimit: TEXT_SPLIT_LIMIT,
+        countUtf8Bytes: true,
       },
       { splitLimit },
     );

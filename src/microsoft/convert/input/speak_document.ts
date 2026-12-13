@@ -1,5 +1,6 @@
 import { VoiceMicrosoft } from '../../voices/voices_model.js';
 import { languageCodeFromVoiceName } from '../../../common/locale/voice_language.js';
+import { prosodyWrap } from '../../../common/convert/input/ssml/prosody_wrap.js';
 
 /**
  * Microsoft speech synthesis requires an SSML document, including the plain-text path.
@@ -21,9 +22,7 @@ export function microsoftSpeakDocument(
 
   return `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${lang}">
         <voice xml:lang="${lang}"${genderAttr} name="${name}">
-          <prosody rate="${rate}" pitch="${pitch}">
-            ${inner}
-          </prosody>
+          ${prosodyWrap(rate, pitch, inner)}
         </voice>
       </speak>`;
 }

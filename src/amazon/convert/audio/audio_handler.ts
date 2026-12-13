@@ -9,6 +9,20 @@ import { ConvertParamsAmazon } from '../convert_params.js';
 import { AudioHandler } from '../../../common/convert/audio/audio_handler.js';
 import { AudioJoiner } from '../../../common/convert/audio/audio_joiner.js';
 import { TextAmazon } from '../input/text/text.js';
+import { VoiceAmazon } from '../../voices/voices_model.js';
+
+const POLLY_PREFERRED_ENGINES = ['neural', 'long-form', 'generative'] as const;
+
+function pollyEngine(voice: VoiceAmazon | undefined): string | undefined {
+  const engines = (voice?.engines ?? []).map((engine) => engine.toLowerCase());
+  if (engines.length === 0 || engines.includes('standard')) {
+    return undefined;
+  }
+  return (
+    POLLY_PREFERRED_ENGINES.find((engine) => engines.includes(engine)) ??
+    engines[0]
+  );
+}
 
 export class AudioHandlerAmazon {
   async getAudio(params: ConvertParamsAmazon): Promise<AudioSuccessAmazon> {
@@ -79,12 +93,13 @@ export class AudioHandlerAmazon {
     mapper: AudioResponseMapperAmazon,
   ): Promise<AudioSuccessAmazon> {
     try {
+      const engine = pollyEngine(params.voice);
       const body = {
         OutputFormat: params.audioOptions.audioFormat,
         Text: ssml,
         TextType: 'ssml',
         VoiceId: params.voice?.code ?? params.voiceId,
-        // 'Engine': params.voice.engines
+        ...(engine ? { Engine: engine } : {}),
       };
 
       const bodyJson = JSON.stringify(body);
@@ -162,12 +177,13 @@ export class AudioHandlerAmazon {
     mapper: AudioResponseMapperAmazon,
   ): Promise<AudioSuccessAmazon> {
     try {
+      const engine = pollyEngine(params.voice);
       const body = {
         OutputFormat: params.audioOptions.audioFormat,
         Text: text,
         TextType: 'text',
         VoiceId: params.voice?.code ?? params.voiceId,
-        // 'Engine': params.voice.engines
+        ...(engine ? { Engine: engine } : {}),
       };
 
       const bodyJson = JSON.stringify(body);

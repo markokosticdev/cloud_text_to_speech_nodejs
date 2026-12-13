@@ -27,6 +27,15 @@ import { AudioResponseMapperAmazon } from '../../src/amazon/convert/audio/audio_
 import { AudioFailedUnauthorizedAmazon } from '../../src/amazon/convert/audio/audio_responses.js';
 import { AudioResponseMapperMicrosoft } from '../../src/microsoft/convert/audio/audio_response_mapper.js';
 import { AudioFailedUnauthorizedMicrosoft } from '../../src/microsoft/convert/audio/audio_responses.js';
+import { AudioOutputFormatGoogle } from '../../src/google/convert/audio/audio_output_format.js';
+import { ConvertAudioOptionsGoogle } from '../../src/google/convert/convert_audio_options.js';
+import { AudioOutputFormatMicrosoft } from '../../src/microsoft/convert/audio/audio_output_format.js';
+import { ConvertAudioOptionsMicrosoft } from '../../src/microsoft/convert/convert_audio_options.js';
+import { AudioOutputFormatAmazon } from '../../src/amazon/convert/audio/audio_output_format.js';
+import { ConvertAudioOptionsAmazon } from '../../src/amazon/convert/convert_audio_options.js';
+import { VoiceAmazon } from '../../src/amazon/voices/voices_model.js';
+import { AudioOutputFormatMapperUniversal } from '../../src/universal/convert/audio/audio_output_format_mapper.js';
+import { AudioOutputFormatUniversal } from '../../src/universal/convert/audio/audio_output_format.js';
 
 function jsonBody(config: InternalAxiosRequestConfig): string {
   return typeof config.data === 'string' ? config.data : JSON.stringify(config.data);
@@ -206,6 +215,8 @@ describe('Mocked provider synthesis', () => {
     expect(captured[0].headers.get('X-Microsoft-OutputFormat')).toBe(
       'audio-16khz-32kbitrate-mono-mp3',
     );
+    expect(captured[0].headers.get('User-Agent')).toBe('cloud-text-to-speech');
+    expect(String(captured[0].data)).not.toContain('rate="default"');
     expect(Array.from(result.audio)).toEqual([3, 4, 7, 8]);
   });
 
@@ -245,7 +256,7 @@ describe('Mocked provider synthesis', () => {
     };
     expect(body.input.text).toBeUndefined();
     expect(body.input.ssml).toContain('Hello');
-    expect(body.input.ssml).toContain('<prosody');
+    expect(body.input.ssml).not.toContain('<prosody');
     expect(String(captured[0].url)).toBe(
       'https://texttospeech.googleapis.com/v1/text:synthesize',
     );
@@ -413,8 +424,9 @@ describe('Mocked provider synthesis', () => {
       TextType: string;
     };
     expect(ssmlBody.TextType).toBe('ssml');
-    expect(ssmlBody.Text).toContain('<prosody');
+    expect(ssmlBody.Text).not.toContain('<prosody');
     expect(ssmlBody.Text).toContain('Hello');
+    expect(textBody).not.toHaveProperty('Engine');
   });
 
   test('Microsoft and Amazon map unauthorized audio responses', () => {
@@ -432,5 +444,214 @@ describe('Mocked provider synthesis', () => {
       AudioFailedUnauthorizedAmazon,
     );
     expect(new AudioResponseMapperAmazon().map(response).code).toBe(401);
+  });
+
+  test('Google sends MULAW and splits plain text on UTF-8 bytes', async () => {
+    const captured: InternalAxiosRequestConfig[] = [];
+    const originalCreate = axios.create.bind(axios);
+    jest.spyOn(axios, 'create').mockImplementation((config) =>
+      originalCreate({
+        ...config,
+        adapter: (requestConfig: InternalAxiosRequestConfig) => {
+          captured.push(requestConfig);
+          const response: AxiosResponse = {
+            data: { audioContent: Buffer.from([1]).toString('base64') },
+            status: 200,
+            statusText: 'OK',
+            headers: {},
+            config: requestConfig,
+          };
+          return Promise.resolve(response);
+        },
+      }),
+    );
+
+    await new AudioHandlerGoogle().getAudio(
+      new ConvertParamsGoogle({
+        voiceId: 'en-US-Neural2-A',
+        rate: 'slow',
+        pitch: '-2st',
+        ssml: '<speak>Hello</speak>',
+        processOptions: new ConvertProcessOptionsGoogle({
+          processAsync: false,
+        }),
+        audioOptions: new ConvertAudioOptionsGoogle({
+          audioFormat: AudioOutputFormatGoogle.mulaw,
+        }),
+      }),
+      new ApiKeyAuthenticationHeaderGoogle('test-google-key'),
+    );
+
+    const spoken = JSON.parse(jsonBody(captured[0])) as {
+      input: { ssml: string };
+      audioConfig: { audioEncoding: string };
+    };
+    expect(spoken.audioConfig.audioEncoding).toBe('MULAW');
+    expect(spoken.input.ssml).toContain('rate="slow"');
+    expect(spoken.input.ssml).toContain('pitch="-2st"');
+    expect(AudioOutputFormatGoogle.mulaw).toBe('MULAW');
+
+    captured.length = 0;
+    const multibyte = 'あ'.repeat(2000);
+    await new AudioHandlerGoogle().getAudio(
+      new ConvertParamsGoogle({
+        voiceId: 'ja-JP-Neural2-B',
+        text: multibyte,
+        processOptions: new ConvertProcessOptionsGoogle({
+          processAsync: false,
+        }),
+      }),
+      new ApiKeyAuthenticationHeaderGoogle('test-google-key'),
+    );
+
+    expect(captured.length).toBeGreaterThan(1);
+    const pieces = captured.map((request) => {
+      const body = JSON.parse(jsonBody(request)) as { input: { text: string } };
+      expect(Buffer.byteLength(body.input.text)).toBeLessThanOrEqual(5000);
+      return body.input.text;
+    });
+    expect(pieces.join('')).toBe(multibyte);
+  });
+
+  test('Microsoft riff output format uses the documented name', async () => {
+    ConfigMicrosoft.init({
+      subscriptionKey: 'test-microsoft-key',
+      region: 'eastus',
+    });
+    const captured: InternalAxiosRequestConfig[] = [];
+    const originalCreate = axios.create.bind(axios);
+    jest.spyOn(axios, 'create').mockImplementation((config) =>
+      originalCreate({
+        ...config,
+        adapter: (requestConfig: InternalAxiosRequestConfig) => {
+          captured.push(requestConfig);
+          const response: AxiosResponse = {
+            data: Buffer.from([1]),
+            status: 200,
+            statusText: 'OK',
+            headers: {},
+            config: requestConfig,
+          };
+          return Promise.resolve(response);
+        },
+      }),
+    );
+
+    await new AudioHandlerMicrosoft().getAudio(
+      new ConvertParamsMicrosoft({
+        voiceId: 'en-US-AriaNeural',
+        text: 'Hello',
+        rate: 'fast',
+        audioOptions: new ConvertAudioOptionsMicrosoft({
+          audioFormat: AudioOutputFormatMicrosoft.riff24Khz16BitMonoPcm,
+        }),
+        processOptions: new ConvertProcessOptionsMicrosoft({
+          processAsync: false,
+        }),
+      }),
+      new SubscriptionKeyAuthenticationHeaderMicrosoft('test-microsoft-key'),
+    );
+
+    expect(captured[0].headers.get('X-Microsoft-OutputFormat')).toBe(
+      'riff-24khz-16bit-mono-pcm',
+    );
+    expect(String(captured[0].data)).toContain('rate="fast"');
+    expect(AudioOutputFormatMicrosoft.riff16Khz16BitMonopcm).toBe(
+      'riff-16khz-16bit-mono-pcm',
+    );
+    expect(AudioOutputFormatMicrosoft.riff48Khz16BitMonoPcm).toBe(
+      'riff-48khz-16bit-mono-pcm',
+    );
+  });
+
+  test('Amazon sends a non-standard engine and current audio formats', async () => {
+    ConfigAmazon.init({
+      keyId: 'AKIATESTKEY00000001',
+      accessKey: 'testSecretAccessKeyOne',
+      region: 'us-east-1',
+    });
+    const captured: InternalAxiosRequestConfig[] = [];
+    const originalCreate = axios.create.bind(axios);
+    jest.spyOn(axios, 'create').mockImplementation((config) =>
+      originalCreate({
+        ...config,
+        adapter: (requestConfig: InternalAxiosRequestConfig) => {
+          captured.push(requestConfig);
+          const response: AxiosResponse = {
+            data: Buffer.from([1]),
+            status: 200,
+            statusText: 'OK',
+            headers: {},
+            config: requestConfig,
+          };
+          return Promise.resolve(response);
+        },
+      }),
+    );
+
+    const neural = new VoiceAmazon({
+      engines: ['long-form', 'neural'],
+      code: 'Joanna',
+      name: 'Joanna',
+      nativeName: 'Joanna',
+      gender: 'Female',
+      locale: VoiceLocale.fromCode('en-US'),
+    });
+    await new AudioHandlerAmazon().getAudio(
+      new ConvertParamsAmazon({
+        voice: neural,
+        rate: 'x-fast',
+        ssml: '<speak>Hello</speak>',
+        audioOptions: new ConvertAudioOptionsAmazon({
+          audioFormat: AudioOutputFormatAmazon.oggOpus,
+        }),
+        processOptions: new ConvertProcessOptionsAmazon({
+          processAsync: false,
+        }),
+      }),
+    );
+    const neuralBody = JSON.parse(jsonBody(captured[0])) as {
+      Engine?: string;
+      OutputFormat: string;
+      Text: string;
+      TextType: string;
+    };
+    expect(neuralBody.Engine).toBe('neural');
+    expect(neuralBody.OutputFormat).toBe('ogg_opus');
+    expect(neuralBody.TextType).toBe('ssml');
+    expect(neuralBody.Text).toContain('rate="x-fast"');
+
+    const standard = new VoiceAmazon({
+      engines: ['standard', 'neural'],
+      code: 'Joanna',
+      name: 'Joanna',
+      nativeName: 'Joanna',
+      gender: 'Female',
+      locale: VoiceLocale.fromCode('en-US'),
+    });
+    await new AudioHandlerAmazon().getAudio(
+      new ConvertParamsAmazon({
+        voice: standard,
+        text: 'Hello',
+        audioOptions: new ConvertAudioOptionsAmazon({
+          audioFormat: AudioOutputFormatAmazon.mulaw,
+        }),
+        processOptions: new ConvertProcessOptionsAmazon({
+          processAsync: false,
+        }),
+      }),
+    );
+    const standardBody = JSON.parse(jsonBody(captured[1])) as {
+      Engine?: string;
+      OutputFormat: string;
+    };
+    expect(standardBody.OutputFormat).toBe('mulaw');
+    expect(standardBody.Engine).toBeUndefined();
+    expect(AudioOutputFormatAmazon.alaw).toBe('alaw');
+    expect(
+      AudioOutputFormatMapperUniversal.defaultToAmazon(
+        AudioOutputFormatUniversal.mulaw,
+      ),
+    ).toBe(AudioOutputFormatAmazon.mulaw);
   });
 });

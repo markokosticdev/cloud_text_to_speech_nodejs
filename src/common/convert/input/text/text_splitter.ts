@@ -89,6 +89,7 @@
 
 import { TextOptions } from './text_options.js';
 import { SsmlMinimizer } from '../ssml/ssml_minimizer.js';
+import { measuredLength, windowEnd } from '../split_window.js';
 
 /**
  * Function type for applying templates to text chunks
@@ -264,9 +265,13 @@ export class TextSplitter {
     options: O,
   ): string[] {
     // Calculate template overhead by measuring empty template size
+    const countUtf8Bytes = options.countUtf8Bytes === true;
     const rootTemplateMinimized = (text: string): string =>
       SsmlMinimizer.minimize(rootTemplate(text));
-    const rootTemplateLength = rootTemplateMinimized('').length;
+    const rootTemplateLength = measuredLength(
+      rootTemplateMinimized(''),
+      countUtf8Bytes,
+    );
     
     // Adjust split limit to account for template overhead
     const adjustedSplitLimit = options.splitLimit - rootTemplateLength;
@@ -290,9 +295,11 @@ export class TextSplitter {
       }
 
       // Calculate maximum position for this chunk
-      const splitPosition = Math.min(
-        currentPosition + adjustedSplitLimit,
-        text.length,
+      const splitPosition = windowEnd(
+        text,
+        currentPosition,
+        adjustedSplitLimit,
+        countUtf8Bytes,
       );
 
       // Find optimal split point using hierarchical delimiter prioritization

@@ -193,7 +193,7 @@ export enum AudioOutputStreamFormatGoogle {
    * };
    * ```
    */
-  mulaw = 'MuLAW',
+  mulaw = 'MULAW',
 
   /**
    * 8-bit A-law streaming samples at 8kHz

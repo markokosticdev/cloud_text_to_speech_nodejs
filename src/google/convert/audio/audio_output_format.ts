@@ -188,7 +188,7 @@ export enum AudioOutputFormatGoogle {
    * // Compatible with traditional phone systems
    * ```
    */
-  mulaw = 'MuLAW',
+  mulaw = 'MULAW',
 
   /**
    * 8-bit A-law samples at 8kHz
