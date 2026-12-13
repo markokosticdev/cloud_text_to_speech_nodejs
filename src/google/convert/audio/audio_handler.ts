@@ -300,11 +300,13 @@ export class AudioHandlerGoogle {
       options: params.ssmlOptions,
     });
 
+    const chunks = ssml.processedSsmlChunks();
+    for (const chunk of chunks) requireGoogleByteLimit(chunk);
     const processingOptions = this.createProcessingOptions(params);
 
     if (params.processOptions.processAsync) {
       return await AudioHandler.handleAsync<AudioSuccessGoogle>(
-        ssml.processedSsmlChunks(),
+        chunks,
         async (batch) => {
           return await this.processItemFromSsml(
             params,
@@ -318,7 +320,7 @@ export class AudioHandlerGoogle {
       );
     } else {
       return await AudioHandler.handleSync<AudioSuccessGoogle>(
-        ssml.processedSsmlChunks(),
+        chunks,
         async (batch) => {
           return await this.processItemFromSsml(
             params,
@@ -339,6 +341,7 @@ export class AudioHandlerGoogle {
     mapper: AudioResponseMapperGoogle,
   ): Promise<AudioSuccessGoogle> {
     try {
+      requireGoogleByteLimit(ssml);
       const body = {
         input: { ssml: ssml },
         voice: this.synthesisVoice(params),
@@ -384,11 +387,13 @@ export class AudioHandlerGoogle {
       options: params.textOptions,
     });
 
+    const chunks = text.processedTextChunks();
+    for (const chunk of chunks) requireGoogleByteLimit(chunk);
     const processingOptions = this.createProcessingOptions(params);
 
     if (params.processOptions.processAsync) {
       return await AudioHandler.handleAsync<AudioSuccessGoogle>(
-        text.processedTextChunks(),
+        chunks,
         async (batch) => {
           return await this.processItemFromText(
             params,
@@ -402,7 +407,7 @@ export class AudioHandlerGoogle {
       );
     } else {
       return await AudioHandler.handleSync<AudioSuccessGoogle>(
-        text.processedTextChunks(),
+        chunks,
         async (batch) => {
           return await this.processItemFromText(
             params,
@@ -423,6 +428,7 @@ export class AudioHandlerGoogle {
     mapper: AudioResponseMapperGoogle,
   ): Promise<AudioSuccessGoogle> {
     try {
+      requireGoogleByteLimit(text);
       const body = {
         input: { text: text },
         voice: this.synthesisVoice(params),
@@ -465,5 +471,13 @@ export class AudioHandlerGoogle {
     const languageCode =
       params.voice?.locale?.code ?? languageCodeFromVoiceName(name);
     return { languageCode, name };
+  }
+}
+
+function requireGoogleByteLimit(payload: string): void {
+  if (Buffer.byteLength(payload) > 5000) {
+    throw new Error(
+      'Google Cloud Text-to-Speech accepts at most 5000 bytes per request.',
+    );
   }
 }

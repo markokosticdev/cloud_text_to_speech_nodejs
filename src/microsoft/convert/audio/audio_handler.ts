@@ -52,6 +52,7 @@ export class AudioHandlerMicrosoft {
       voice: params.voice,
       voiceId: params.voiceId,
       options: params.ssmlOptions,
+      secondaryLocale: params.secondaryLocale,
     });
 
     if (params.processOptions.processAsync) {
@@ -125,6 +126,7 @@ export class AudioHandlerMicrosoft {
       voice: params.voice,
       voiceId: params.voiceId,
       options: params.textOptions,
+      secondaryLocale: params.secondaryLocale,
     });
 
     if (params.processOptions.processAsync) {

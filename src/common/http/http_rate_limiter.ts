@@ -442,36 +442,38 @@ export class SlidingWindowRateLimiter {
  * @since 3.0.0
  */
 export const ProviderRateLimits = {
-  /** 
-   * Google Cloud Text-to-Speech rate limits
-   * - 100 requests per minute with 10 request burst capacity
+  /**
+   * Google Cloud Text-to-Speech rate limits.
+   * Standard quota is 1,000 requests per minute. Chirp 3 is 200 per minute.
    */
   google: {
     provider: 'google',
-    maxRequests: 100,
+    maxRequests: 1000,
     windowMs: 60000, // 1 minute
     burstLimit: 10
   } as RateLimitConfig,
   
-  /** 
-   * Microsoft Azure Text-to-Speech rate limits
-   * - 20 requests per second with 5 request burst capacity
+  /**
+   * Microsoft Azure Speech rate limits.
+   * A paid Speech resource defaults to 30 transactions per second.
+   * A free F0 resource is 20 transactions per 60 seconds.
    */
   microsoft: {
     provider: 'microsoft',
-    maxRequests: 20,
+    maxRequests: 30,
     windowMs: 1000, // 1 second
     burstLimit: 5
   } as RateLimitConfig,
   
-  /** 
-   * Amazon Polly Text-to-Speech rate limits
-   * - 80 requests per minute with 10 request burst capacity
+  /**
+   * Amazon Polly rate limits.
+   * Neural, long-form, and generative SynthesizeSpeech quotas are 8 per second.
+   * Standard voices allow 80 per second with a burst of 100.
    */
   amazon: {
     provider: 'amazon',
-    maxRequests: 80,
-    windowMs: 60000, // 1 minute
+    maxRequests: 8,
+    windowMs: 1000, // 1 second
     burstLimit: 10
   } as RateLimitConfig
 };

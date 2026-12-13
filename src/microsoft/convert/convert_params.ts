@@ -15,6 +15,8 @@ export class ConvertParamsMicrosoft {
   textChunks: string[] | undefined;
   rate: string;
   pitch: string;
+  /** Wraps spoken content in `<lang>` for a multilingual voice. */
+  secondaryLocale?: string;
   audioOptions: ConvertAudioOptionsMicrosoft;
   processOptions: ConvertProcessOptionsMicrosoft;
   ssmlOptions: ConvertSsmlOptionsMicrosoft;
@@ -30,6 +32,7 @@ export class ConvertParamsMicrosoft {
     textChunks,
     rate,
     pitch,
+    secondaryLocale,
     audioOptions,
     processOptions,
     ssmlOptions,
@@ -44,6 +47,7 @@ export class ConvertParamsMicrosoft {
     textChunks?: string[];
     rate?: string;
     pitch?: string;
+    secondaryLocale?: string;
     audioOptions?: ConvertAudioOptionsMicrosoft;
     processOptions?: ConvertProcessOptionsMicrosoft;
     ssmlOptions?: ConvertSsmlOptionsMicrosoft;
@@ -78,6 +82,7 @@ export class ConvertParamsMicrosoft {
     this.textChunks = textChunks;
     this.rate = rate ?? RATE;
     this.pitch = pitch ?? PITCH;
+    this.secondaryLocale = secondaryLocale;
     this.audioOptions = audioOptions ?? new ConvertAudioOptionsMicrosoft();
     this.processOptions =
       processOptions ?? new ConvertProcessOptionsMicrosoft();

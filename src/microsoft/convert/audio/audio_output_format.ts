@@ -1,14 +1,28 @@
 export enum AudioOutputFormatMicrosoft {
   raw16Khz16BitMonoPcm = 'raw-16khz-16bit-mono-pcm',
+  /** @deprecated The current Speech REST audio output list does not include RIFF formats. */
   riff16Khz16BitMonopcm = 'riff-16khz-16bit-mono-pcm',
   raw24Khz16BitMonoPcm = 'raw-24khz-16bit-mono-pcm',
+  /** @deprecated The current Speech REST audio output list does not include RIFF formats. */
   riff24Khz16BitMonoPcm = 'riff-24khz-16bit-mono-pcm',
   raw48Khz16BitMonoPcm = 'raw-48khz-16bit-mono-pcm',
+  /** @deprecated The current Speech REST audio output list does not include RIFF formats. */
   riff48Khz16BitMonoPcm = 'riff-48khz-16bit-mono-pcm',
   raw8Khz8BitMonoMulaw = 'raw-8khz-8bit-mono-mulaw',
+  /** @deprecated The current Speech REST audio output list does not include RIFF formats. */
   riff8Khz8BitMonoMulaw = 'riff-8khz-8bit-mono-mulaw',
   raw8Khz8BitMonoAlaw = 'raw-8khz-8bit-mono-alaw',
+  /** @deprecated The current Speech REST audio output list does not include RIFF formats. */
   riff8Khz8BitMonoAlaw = 'riff-8khz-8bit-mono-alaw',
+  raw8Khz16BitMonoPcm = 'raw-8khz-16bit-mono-pcm',
+  raw22050Hz16BitMonoPcm = 'raw-22050hz-16bit-mono-pcm',
+  raw44100Hz16BitMonoPcm = 'raw-44100hz-16bit-mono-pcm',
+  amrWb16000Hz = 'amr-wb-16000hz',
+  audio16Khz16Bit32KbpsMonoOpus = 'audio-16khz-16bit-32kbps-mono-opus',
+  audio24Khz16Bit24KbpsMonoOpus = 'audio-24khz-16bit-24kbps-mono-opus',
+  audio24Khz16Bit48KbpsMonoOpus = 'audio-24khz-16bit-48kbps-mono-opus',
+  g72216Khz64Kbps = 'g722-16khz-64kbps',
+  webm24Khz16Bit24KbpsMonoOpus = 'webm-24khz-16bit-24kbps-mono-opus',
   audio16Khz32kBitrateMonoMp3 = 'audio-16khz-32kbitrate-mono-mp3',
   audio16Khz64kBitrateMonoMp3 = 'audio-16khz-64kbitrate-mono-mp3',
   audio16Khz128kBitrateMonoMp3 = 'audio-16khz-128kbitrate-mono-mp3',

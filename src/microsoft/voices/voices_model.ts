@@ -6,6 +6,7 @@ import { VoiceBase, VoiceFilterOptions } from '../../common/voices/voices_base.j
 export class VoiceMicrosoft extends VoiceBase {
   sampleRateHertz?: string;
   styleList?: string[];
+  secondaryLocales?: string[];
   status?: string;
   wordsPerMinute?: string;
 
@@ -18,6 +19,7 @@ export class VoiceMicrosoft extends VoiceBase {
     locale,
     sampleRateHertz,
     styleList,
+    secondaryLocales,
     status,
     wordsPerMinute,
   }: {
@@ -29,6 +31,7 @@ export class VoiceMicrosoft extends VoiceBase {
     locale: VoiceLocale;
     sampleRateHertz?: string;
     styleList?: string[];
+    secondaryLocales?: string[];
     status?: string;
     wordsPerMinute?: string;
   }) {
@@ -43,6 +46,7 @@ export class VoiceMicrosoft extends VoiceBase {
     });
     this.sampleRateHertz = sampleRateHertz;
     this.styleList = styleList;
+    this.secondaryLocales = secondaryLocales;
     this.status = status;
     this.wordsPerMinute = wordsPerMinute;
   }
@@ -148,6 +152,9 @@ export class VoiceMicrosoft extends VoiceBase {
       locale,
       sampleRateHertz: json['SampleRateHertz'],
       styleList: json['StyleList'],
+      secondaryLocales: VoiceMicrosoft._toSecondaryLocales(
+        json['SecondaryLocaleList'],
+      ),
       status: json['Status'],
       wordsPerMinute: json['WordsPerMinute'],
     });
@@ -155,6 +162,11 @@ export class VoiceMicrosoft extends VoiceBase {
 
   private static _toEngines(voiceType: string): string[] {
     return [voiceType.toLowerCase()];
+  }
+
+  private static _toSecondaryLocales(value: unknown): string[] | undefined {
+    if (!Array.isArray(value)) return undefined;
+    return value.map((item) => String(item));
   }
 
   private static _toLocale(locale: string): VoiceLocale {

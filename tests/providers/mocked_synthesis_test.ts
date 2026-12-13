@@ -34,6 +34,7 @@ import { ConvertAudioOptionsMicrosoft } from '../../src/microsoft/convert/conver
 import { AudioOutputFormatAmazon } from '../../src/amazon/convert/audio/audio_output_format.js';
 import { ConvertAudioOptionsAmazon } from '../../src/amazon/convert/convert_audio_options.js';
 import { VoiceAmazon } from '../../src/amazon/voices/voices_model.js';
+import { VoiceMicrosoft } from '../../src/microsoft/voices/voices_model.js';
 import { AudioOutputFormatMapperUniversal } from '../../src/universal/convert/audio/audio_output_format_mapper.js';
 import { AudioOutputFormatUniversal } from '../../src/universal/convert/audio/audio_output_format.js';
 
@@ -215,7 +216,7 @@ describe('Mocked provider synthesis', () => {
     expect(captured[0].headers.get('X-Microsoft-OutputFormat')).toBe(
       'audio-16khz-32kbitrate-mono-mp3',
     );
-    expect(captured[0].headers.get('User-Agent')).toBe('cloud-text-to-speech');
+    expect(captured[0].headers.get('User-Agent')).toBe('cloud_text_to_speech');
     expect(String(captured[0].data)).not.toContain('rate="default"');
     expect(Array.from(result.audio)).toEqual([3, 4, 7, 8]);
   });
@@ -543,6 +544,8 @@ describe('Mocked provider synthesis', () => {
         text: 'Hello',
         rate: 'fast',
         audioOptions: new ConvertAudioOptionsMicrosoft({
+          // The constant is deprecated; the wire value must stay the documented name.
+          // eslint-disable-next-line @typescript-eslint/no-deprecated
           audioFormat: AudioOutputFormatMicrosoft.riff24Khz16BitMonoPcm,
         }),
         processOptions: new ConvertProcessOptionsMicrosoft({
@@ -556,12 +559,14 @@ describe('Mocked provider synthesis', () => {
       'riff-24khz-16bit-mono-pcm',
     );
     expect(String(captured[0].data)).toContain('rate="fast"');
-    expect(AudioOutputFormatMicrosoft.riff16Khz16BitMonopcm).toBe(
-      'riff-16khz-16bit-mono-pcm',
-    );
-    expect(AudioOutputFormatMicrosoft.riff48Khz16BitMonoPcm).toBe(
-      'riff-48khz-16bit-mono-pcm',
-    );
+    expect(
+      // eslint-disable-next-line @typescript-eslint/no-deprecated
+      AudioOutputFormatMicrosoft.riff16Khz16BitMonopcm,
+    ).toBe('riff-16khz-16bit-mono-pcm');
+    expect(
+      // eslint-disable-next-line @typescript-eslint/no-deprecated
+      AudioOutputFormatMicrosoft.riff48Khz16BitMonoPcm,
+    ).toBe('riff-48khz-16bit-mono-pcm');
   });
 
   test('Amazon sends a non-standard engine and current audio formats', async () => {
@@ -613,11 +618,13 @@ describe('Mocked provider synthesis', () => {
     const neuralBody = JSON.parse(jsonBody(captured[0])) as {
       Engine?: string;
       OutputFormat: string;
+      SampleRate?: string;
       Text: string;
       TextType: string;
     };
     expect(neuralBody.Engine).toBe('neural');
     expect(neuralBody.OutputFormat).toBe('ogg_opus');
+    expect(neuralBody.SampleRate).toBe('48000');
     expect(neuralBody.TextType).toBe('ssml');
     expect(neuralBody.Text).toContain('rate="x-fast"');
 
@@ -644,8 +651,10 @@ describe('Mocked provider synthesis', () => {
     const standardBody = JSON.parse(jsonBody(captured[1])) as {
       Engine?: string;
       OutputFormat: string;
+      SampleRate?: string;
     };
     expect(standardBody.OutputFormat).toBe('mulaw');
+    expect(standardBody.SampleRate).toBe('8000');
     expect(standardBody.Engine).toBeUndefined();
     expect(AudioOutputFormatAmazon.alaw).toBe('alaw');
     expect(
@@ -653,5 +662,152 @@ describe('Mocked provider synthesis', () => {
         AudioOutputFormatUniversal.mulaw,
       ),
     ).toBe(AudioOutputFormatAmazon.mulaw);
+  });
+
+  test('Amazon sends an explicit engine and rejects oversized input', async () => {
+    ConfigAmazon.init({
+      keyId: 'AKIATESTKEY00000001',
+      accessKey: 'testSecretAccessKeyOne',
+      region: 'us-east-1',
+    });
+    const captured: InternalAxiosRequestConfig[] = [];
+    const originalCreate = axios.create.bind(axios);
+    jest.spyOn(axios, 'create').mockImplementation((config) =>
+      originalCreate({
+        ...config,
+        adapter: (requestConfig: InternalAxiosRequestConfig) => {
+          captured.push(requestConfig);
+          const response: AxiosResponse = {
+            data: Buffer.from([1]),
+            status: 200,
+            statusText: 'OK',
+            headers: {},
+            config: requestConfig,
+          };
+          return Promise.resolve(response);
+        },
+      }),
+    );
+    const voice = new VoiceAmazon({
+      engines: ['standard', 'generative'],
+      code: 'Joanna',
+      name: 'Joanna',
+      nativeName: 'Joanna',
+      gender: 'Female',
+      locale: VoiceLocale.fromCode('en-US'),
+    });
+    await new AudioHandlerAmazon().getAudio(
+      new ConvertParamsAmazon({
+        voice,
+        text: 'Hello',
+        engine: 'generative',
+        processOptions: new ConvertProcessOptionsAmazon({
+          processAsync: false,
+        }),
+      }),
+    );
+    const body = JSON.parse(jsonBody(captured[0])) as { Engine?: string };
+    expect(body.Engine).toBe('generative');
+    await expect(
+      new AudioHandlerAmazon().getAudio(
+        new ConvertParamsAmazon({
+          voice,
+          textChunks: ['a'.repeat(3001)],
+          processOptions: new ConvertProcessOptionsAmazon({
+            processAsync: false,
+          }),
+        }),
+      ),
+    ).rejects.toThrow(/3000 billed characters/);
+    await expect(
+      new AudioHandlerAmazon().getAudio(
+        new ConvertParamsAmazon({
+          voice,
+          text: 'Hello',
+          engine: 'neural',
+          processOptions: new ConvertProcessOptionsAmazon({
+            processAsync: false,
+          }),
+        }),
+      ),
+    ).rejects.toThrow(/lists standard, generative/);
+  });
+
+  test('Google rejects a prechunked request over 5000 bytes', async () => {
+    await expect(
+      new AudioHandlerGoogle().getAudio(
+        new ConvertParamsGoogle({
+          voiceId: 'en-US-Neural2-A',
+          textChunks: ['a'.repeat(5001)],
+          processOptions: new ConvertProcessOptionsGoogle({
+            processAsync: false,
+          }),
+        }),
+        new ApiKeyAuthenticationHeaderGoogle('test-google-key'),
+      ),
+    ).rejects.toThrow(/5000 bytes/);
+  });
+
+  test('Microsoft wraps a listed secondary locale and omits default prosody', async () => {
+    ConfigMicrosoft.init({
+      subscriptionKey: 'test-microsoft-key',
+      region: 'eastus',
+    });
+    const captured: InternalAxiosRequestConfig[] = [];
+    const originalCreate = axios.create.bind(axios);
+    jest.spyOn(axios, 'create').mockImplementation((config) =>
+      originalCreate({
+        ...config,
+        adapter: (requestConfig: InternalAxiosRequestConfig) => {
+          captured.push(requestConfig);
+          const response: AxiosResponse = {
+            data: Buffer.from([1]),
+            status: 200,
+            statusText: 'OK',
+            headers: {},
+            config: requestConfig,
+          };
+          return Promise.resolve(response);
+        },
+      }),
+    );
+    const voice = new VoiceMicrosoft({
+      engines: ['neural'],
+      code: 'en-US-BrianMultilingualNeural',
+      name: 'Brian',
+      nativeName: 'Brian',
+      gender: 'Male',
+      locale: VoiceLocale.fromCode('en-US'),
+      secondaryLocales: ['de-DE', 'fr-FR'],
+    });
+    await new AudioHandlerMicrosoft().getAudio(
+      new ConvertParamsMicrosoft({
+        voice,
+        text: 'Hallo.',
+        rate: 'medium',
+        secondaryLocale: 'de-DE',
+        processOptions: new ConvertProcessOptionsMicrosoft({
+          processAsync: false,
+        }),
+      }),
+      new SubscriptionKeyAuthenticationHeaderMicrosoft('test-microsoft-key'),
+    );
+    const spoken = String(captured[0].data);
+    expect(spoken).toContain('<lang xml:lang="de-DE">Hallo.</lang>');
+    expect(spoken).toContain('rate="medium"');
+    expect(spoken).not.toContain('pitch=');
+    await expect(
+      new AudioHandlerMicrosoft().getAudio(
+        new ConvertParamsMicrosoft({
+          voice,
+          text: 'Hallo.',
+          secondaryLocale: 'ja-JP',
+          processOptions: new ConvertProcessOptionsMicrosoft({
+            processAsync: false,
+          }),
+        }),
+        new SubscriptionKeyAuthenticationHeaderMicrosoft('test-microsoft-key'),
+      ),
+    ).rejects.toThrow(/lists de-DE, fr-FR/);
   });
 });

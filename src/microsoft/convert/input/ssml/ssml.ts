@@ -7,6 +7,25 @@ export class SsmlMicrosoft extends SsmlBase<
   VoiceMicrosoft,
   ConvertSsmlOptionsMicrosoft
 > {
+  readonly secondaryLocale?: string;
+
+  constructor({
+    secondaryLocale,
+    ...rest
+  }: {
+    ssml?: string;
+    ssmlChunks?: string[];
+    rate: string;
+    pitch: string;
+    voice?: VoiceMicrosoft;
+    voiceId?: string;
+    options: ConvertSsmlOptionsMicrosoft;
+    secondaryLocale?: string;
+  }) {
+    super(rest);
+    this.secondaryLocale = secondaryLocale;
+  }
+
   protected get allowedElements(): { [p: string]: string[] } {
     return this.options.allowedElements ?? {};
   }
@@ -18,6 +37,7 @@ export class SsmlMicrosoft extends SsmlBase<
       this.rate,
       this.pitch,
       ssml,
+      this.secondaryLocale,
     );
   }
 }

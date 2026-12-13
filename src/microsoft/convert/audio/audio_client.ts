@@ -36,7 +36,7 @@ export class AudioClientMicrosoft extends HttpClientBase {
       !requestConfig.headers['User-Agent'] &&
       !requestConfig.headers['user-agent']
     ) {
-      requestConfig.headers['User-Agent'] = 'cloud-text-to-speech';
+      requestConfig.headers['User-Agent'] = 'cloud_text_to_speech';
     }
 
     return await this.client.request(requestConfig);

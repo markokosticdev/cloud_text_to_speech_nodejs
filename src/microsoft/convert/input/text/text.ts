@@ -7,6 +7,25 @@ export class TextMicrosoft extends TextBase<
   VoiceMicrosoft,
   ConvertTextOptionsMicrosoft
 > {
+  readonly secondaryLocale?: string;
+
+  constructor({
+    secondaryLocale,
+    ...rest
+  }: {
+    text?: string;
+    textChunks?: string[];
+    rate: string;
+    pitch: string;
+    voice?: VoiceMicrosoft;
+    voiceId?: string;
+    options: ConvertTextOptionsMicrosoft;
+    secondaryLocale?: string;
+  }) {
+    super(rest);
+    this.secondaryLocale = secondaryLocale;
+  }
+
   protected textRootTemplate(text: string): string {
     return microsoftSpeakDocument(
       this.voice,
@@ -14,6 +33,7 @@ export class TextMicrosoft extends TextBase<
       this.rate,
       this.pitch,
       text,
+      this.secondaryLocale,
     );
   }
 }

@@ -15,6 +15,12 @@ export class ConvertParamsAmazon {
   textChunks: string[] | undefined;
   rate: string;
   pitch: string;
+  /**
+   * Polly engine: `standard`, `neural`, `long-form`, or `generative`.
+   * When omitted, Engine is left unset if the voice supports standard or
+   * lists no engines, and a non-standard engine is sent only otherwise.
+   */
+  engine?: string;
   audioOptions: ConvertAudioOptionsAmazon;
   processOptions: ConvertProcessOptionsAmazon;
   ssmlOptions: ConvertSsmlOptionsAmazon;
@@ -30,6 +36,7 @@ export class ConvertParamsAmazon {
     textChunks,
     rate,
     pitch,
+    engine,
     audioOptions,
     processOptions,
     ssmlOptions,
@@ -44,6 +51,7 @@ export class ConvertParamsAmazon {
     textChunks?: string[];
     rate?: string;
     pitch?: string;
+    engine?: string;
     audioOptions?: ConvertAudioOptionsAmazon;
     processOptions?: ConvertProcessOptionsAmazon;
     ssmlOptions?: ConvertSsmlOptionsAmazon;
@@ -78,6 +86,7 @@ export class ConvertParamsAmazon {
     this.textChunks = textChunks;
     this.rate = rate ?? RATE;
     this.pitch = pitch ?? PITCH;
+    this.engine = engine;
     this.audioOptions = audioOptions ?? new ConvertAudioOptionsAmazon();
     this.processOptions = processOptions ?? new ConvertProcessOptionsAmazon();
     this.ssmlOptions = ssmlOptions ?? new ConvertSsmlOptionsAmazon();
